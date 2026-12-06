@@ -1005,7 +1005,7 @@ b.disabled=true;var old=b.textContent;b.textContent=T("Pr√©paration du paiement‚
 var win=null;if(window.self!==window.top){try{win=window.open("","_blank")}catch(e){}}
 sfq(q).then(function(d){var lines=[];ls.forEach(function(l){var p=d["p"+hs.indexOf(l.h)];if(!p)throw new Error("produit "+l.h);var vs=p.variants.nodes,o=l.o,eq=function(k,val){return val===o[k]||(k==="Type de flocage"&&val===TL(o[k]))};var cand=vs.filter(function(x){return Object.keys(o).every(function(k){return x.selectedOptions.some(function(so){return so.name===k&&eq(k,so.value)})})});var v=cand.filter(function(x){return x.selectedOptions.some(function(so){return so.name==="Type de flocage"&&so.value===TL(o["Type de flocage"])})})[0]||cand[0];
  if(!v)throw new Error("variante "+l.h+" "+JSON.stringify(l.o));lines.push({merchandiseId:v.id,quantity:Math.max(1,Math.round(l.q)),attributes:l.a.slice(0,250)})});
- var inp={lines:lines},ml=$("o-mail").value.trim(),cc=SHIP==="ch"?"CH":(SHIP==="fr"?"FR":"");var bi={};if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ml))bi.email=ml;if(cc)bi.countryCode=cc;if(bi.email||bi.countryCode)inp.buyerIdentity=bi;
+ var inp={lines:lines},ml=(($("o-mail")||{}).value||"").trim(),cc=SHIP==="ch"?"CH":(SHIP==="fr"?"FR":"");var bi={};if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ml))bi.email=ml;if(cc)bi.countryCode=cc;if(bi.email||bi.countryCode)inp.buyerIdentity=bi;
  return sfq("mutation($input:CartInput!){cartCreate(input:$input){cart{checkoutUrl} userErrors{field message}}}",{input:inp})})
 .then(function(d){var r=d.cartCreate;if(r.userErrors&&r.userErrors.length)throw new Error(r.userErrors[0].message);var u=r.cart.checkoutUrl;
  if(win){win.location.href=u}else{window.location.href=u}b.disabled=false;b.textContent=old})
