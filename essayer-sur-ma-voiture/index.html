@@ -193,7 +193,9 @@ function warp(q){var M=sq2q(q),N=14,R=6,W=off.width,H=off.height,P=[];for(var j=
  for(j=0;j<R;j++)for(i=0;i<N;i++){var s00=[i/N*W,j/R*H],s10=[(i+1)/N*W,j/R*H],s01=[i/N*W,(j+1)/R*H],s11=[(i+1)/N*W,(j+1)/R*H];
   tri(off,s00,s10,s11,P[j][i],P[j][i+1],P[j+1][i+1]);tri(off,s00,s11,s01,P[j][i],P[j+1][i+1],P[j+1][i])}}
 var HR=function(){return 10*cv.width/cv.getBoundingClientRect().width};
-function draw(handles){if(handles===undefined)handles=true;ctx.clearRect(0,0,cv.width,cv.height);
+var sel=true;
+function inQuad(p){var q=corners(),r=HR()*.6,c=false;for(var i=0,j=3;i<4;j=i++){var a=q[i],b=q[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])c=!c}if(c)return true;for(i=0;i<4;i++)if(Math.hypot(q[i][0]-p[0],q[i][1]-p[1])<r*3)return true;return false}
+function draw(handles){if(handles===undefined)handles=sel;ctx.clearRect(0,0,cv.width,cv.height);
  if(img)ctx.drawImage(img,0,0,cv.width,cv.height);else{ctx.fillStyle="#120626";ctx.fillRect(0,0,cv.width,cv.height)}
  if(!renderFlat())return;var q=corners();warp(q);
  if(handles){var r=HR();ctx.save();ctx.strokeStyle="rgba(255,255,255,.75)";ctx.setLineDash([r*.5,r*.4]);ctx.lineWidth=r*.15;ctx.beginPath();q.forEach(function(p,i){i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])});ctx.closePath();ctx.stroke();ctx.setLineDash([]);
@@ -217,7 +219,7 @@ $("file").onchange=function(){var f=this.files&&this.files[0];if(!f)return;press
 var pts={},start=null;
 function pos(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*cv.width,(e.clientY-r.top)/r.height*cv.height]}
 function hitCorner(p){var q=corners(),r=HR()*2.2,best=-1,bd=1e9;q.forEach(function(c,i){var d=Math.hypot(c[0]-p[0],c[1]-p[1]);if(d<r&&d<bd){bd=d;best=i}});return best}
-cv.addEventListener("pointerdown",function(e){e.preventDefault();cv.setPointerCapture(e.pointerId);pts[e.pointerId]=pos(e);cv.classList.add("drag");snap(true)});
+cv.addEventListener("pointerdown",function(e){e.preventDefault();var p0=pos(e);if(!Object.keys(pts).length){if(!inQuad(p0)){if(sel){sel=false;draw()}return}if(!sel){sel=true;draw()}}else if(!sel){sel=true}cv.setPointerCapture(e.pointerId);pts[e.pointerId]=p0;cv.classList.add("drag");snap(true)});
 function snap(fresh){var k=Object.keys(pts);if(k.length===1){var p=pts[k[0]],ci=fresh?hitCorner(p):-1;start=ci>=0?{m:"c",i:ci}:{m:1,p:p,x:st.x,y:st.y}}
  else if(k.length>=2){var a=pts[k[0]],b=pts[k[1]];start={m:2,d:Math.hypot(a[0]-b[0],a[1]-b[1]),an:Math.atan2(b[1]-a[1],b[0]-a[0]),size:st.size,rot:st.rot,c:[(a[0]+b[0])/2,(a[1]+b[1])/2],x:st.x,y:st.y}}}
 cv.addEventListener("pointermove",function(e){if(!pts[e.pointerId])return;pts[e.pointerId]=pos(e);var k=Object.keys(pts);if(!start)return;
