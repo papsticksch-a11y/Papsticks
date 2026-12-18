@@ -42,8 +42,11 @@ h1{font:400 clamp(26px,5.5vw,38px)/1.15 Audiowide,sans-serif;margin:.2em 0 .25em
 .stage{position:relative;background:#07020f;border:2px solid var(--line);border-radius:16px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 .stage canvas{display:block;width:100%;height:auto;cursor:grab}
 .stage canvas.drag{cursor:grabbing}
-.empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;background:rgba(7,2,15,.78)}
-.empty[hidden]{display:none}
+.scenes{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin}
+.scenes button,.scenes label{flex:0 0 auto;width:96px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:4px 4px 6px;cursor:pointer;font:700 14px Rajdhani,sans-serif;text-align:center}
+.scenes img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;margin-bottom:4px;background:#0e0520}
+.scenes .ph{display:flex;align-items:center;justify-content:center;aspect-ratio:16/10;border-radius:8px;margin-bottom:4px;background:linear-gradient(135deg,var(--pink),var(--violet));font-size:30px}
+.scenes [aria-pressed=true]{border-color:var(--turq);box-shadow:0 0 0 2px var(--turq)}
 .tip{font-size:14px;color:var(--muted);margin:6px 2px 0}
 .panel{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px}
 fieldset{border:0;margin:0 0 12px;padding:0}
@@ -79,16 +82,13 @@ input[type=file]{display:none}
 
 <div class="app">
  <div>
+  <div class="scenes" id="scenes" role="group" aria-label="Choisis une voiture"></div>
   <div class="stage" id="stage">
-   <canvas id="cv" width="1200" height="800" aria-label="Aperçu du sticker sur la photo de la voiture"></canvas>
-   <div class="empty" id="empty">
-    <label class="btn" for="file">📷 Ma voiture en photo</label>
-    <button class="btn ghost small" type="button" id="demo">Essayer avec notre voiture</button>
-   </div>
+   <canvas id="cv" width="1600" height="1000" aria-label="Aperçu du sticker sur la voiture"></canvas>
   </div>
-  <p class="tip">Glisse le sticker avec le doigt ou la souris. À deux doigts, tu peux l’agrandir et le tourner.</p>
+  <p class="tip">Glisse le sticker pour le déplacer. <strong>Tire les ronds roses aux coins</strong> pour suivre l’angle de la vitre. À deux doigts, tu peux l’agrandir et le tourner.</p>
   <div class="btns">
-   <label class="btn ghost small" for="file">Changer de photo</label>
+   <button class="btn ghost small" type="button" id="reset">↺ Remettre droit</button>
    <button class="btn ghost small" type="button" id="dl">⬇ Enregistrer l’aperçu</button>
   </div>
   <input type="file" id="file" accept="image/*">
@@ -107,9 +107,7 @@ input[type=file]{display:none}
   <fieldset><div class="row"><label class="l" for="sz">Taille sur la photo</label></div>
    <input type="range" id="sz" min="5" max="100" step="1" value="40"></fieldset>
   <fieldset><div class="row"><label class="l" for="rot">Rotation</label><b id="rotv">0°</b></div>
-   <input type="range" id="rot" min="-45" max="45" step="1" value="0"></fieldset>
-  <fieldset><div class="row"><label class="l" for="sk">Inclinaison (vitre en biais)</label></div>
-   <input type="range" id="sk" min="-40" max="40" step="1" value="0"></fieldset>
+   <input type="range" id="rot" min="-90" max="90" step="1" value="0"></fieldset>
   <div class="price"><div>Prix indicatif<small id="pdet"></small></div><span id="pv"></span></div>
   <div class="btns">
    <a class="btn" id="order" href="/?nointro&amp;cat=stk">Commander ce sticker</a>
@@ -120,9 +118,9 @@ input[type=file]{display:none}
 </div>
 
 <div class="how">
- <div><b>1</b>Prends ta voiture en photo, bien de face ou de derrière.</div>
+ <div><b>1</b>Prends ta voiture en photo, ou choisis un modèle : citadine, berline, break, SUV, coupé, utilitaire.</div>
  <div><b>2</b>Écris ton texte, choisis la police, la couleur et l’effet.</div>
- <div><b>3</b>Place le sticker, enregistre l’aperçu et commande.</div>
+ <div><b>3</b>Place le sticker, tire les coins pour suivre la vitre, enregistre l’aperçu et commande.</div>
 </div>
 
 <footer><p><strong>Papsticks</strong> · stickers et flocage découpés à la main · Ménières (FR), Suisse · <a href="https://wa.me/41763743623">WhatsApp</a> · <a href="https://www.instagram.com/pap_sticks">Instagram</a> · <a href="/questions-frequentes/">Questions fréquentes</a><br>L’aperçu est une simulation : la couleur réelle du vinyle peut varier légèrement.</p></footer>
@@ -131,72 +129,101 @@ input[type=file]{display:none}
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
-var cv=$("cv"),ctx=cv.getContext("2d"),img=null;
+var cv=$("cv"),ctx=cv.getContext("2d"),img=null,off=document.createElement("canvas"),octx=off.getContext("2d");
 var FONTS=["Audiowide","Bebas Neue","Russo One","Righteous","Racing Sans One","Bungee","Orbitron","Permanent Marker","Pacifico","Lobster","Rajdhani"];
 var COLS=[["Blanc","#f6f6f6"],["Noir","#111"],["Rouge","#d92b27"],["Rose","#ff4fa3"],["Violet","#7a3fd1"],["Bleu","#2f74c4"],["Bleu ciel","#63c6e3"],["Turquoise","#2ec2c2"],["Vert","#17b04e"],["Jaune","#f5bc0d"],["Orange","#f07a12"],["Argent","#a5a6aa"],["Or","#b99a4c"],["Chrome","chrome"],["Holographique","holo"]];
-var st={x:.5,y:.45,size:.4,rot:0,skew:0,font:"Audiowide",col:"#f6f6f6",colName:"Blanc"};
+var SCENES={"demo": {"label": "Notre voiture", "src": "/demo-voiture.jpg", "preset": {"x": 0.4, "y": 0.64, "size": 0.24, "rot": 6, "o": [[0, 0], [0, 0], [0, 0], [0, 0]]}}, "citadine": {"label": "Citadine", "preset": {"x": 0.5, "y": 0.505, "size": 0.36, "rot": 0, "o": [[0.015, 0], [-0.015, 0], [0, 0], [0, 0]]}, "src": "/voitures/citadine.svg"}, "berline": {"label": "Berline", "preset": {"x": 0.5, "y": 0.49, "size": 0.34, "rot": 0, "o": [[0.06, 0], [-0.06, 0], [0, 0], [0, 0]]}, "src": "/voitures/berline.svg"}, "break": {"label": "Break", "preset": {"x": 0.69, "y": 0.44, "size": 0.27, "rot": 0, "o": [[0, 0], [0, 0], [0, 0], [0, 0]]}, "src": "/voitures/break.svg"}, "suv": {"label": "SUV", "preset": {"x": 0.5, "y": 0.425, "size": 0.34, "rot": 0, "o": [[0.01, 0], [-0.01, 0], [0, 0], [0, 0]]}, "src": "/voitures/suv.svg"}, "coupe": {"label": "Coupé", "preset": {"x": 0.685, "y": 0.475, "size": 0.24, "rot": 0, "o": [[0, 0], [-0.08, 0], [0, 0], [0, 0]]}, "src": "/voitures/coupe.svg"}, "utilitaire": {"label": "Utilitaire", "preset": {"x": 0.6, "y": 0.42, "size": 0.5, "rot": 0, "col": "Noir", "o": [[0, 0], [0, 0], [0, 0], [0, 0]]}, "src": "/voitures/utilitaire.svg"}};
+var BASE=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]];
+var st={x:.5,y:.5,size:.35,rot:0,o:[[0,0],[0,0],[0,0],[0,0]],font:"Audiowide",col:"#f6f6f6",colName:"Blanc",aspect:4};
 FONTS.forEach(function(f){var o=document.createElement("option");o.value=f;o.textContent=f;o.style.fontFamily=f;$("font").appendChild(o)});
 COLS.forEach(function(c,i){var b=document.createElement("button");b.type="button";b.title=c[0];b.setAttribute("aria-label",c[0]);
  b.style.background=c[1]==="chrome"?"linear-gradient(135deg,#e9edf3,#8d96a6 40%,#f8fafc 60%,#9aa3b2)":c[1]==="holo"?"linear-gradient(135deg,#ff7ad9,#7af0ff 35%,#fff27a 65%,#b57aff)":c[1];
  b.setAttribute("aria-pressed",i===0?"true":"false");
  b.onclick=function(){[].forEach.call($("sw").children,function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");st.col=c[1];st.colName=c[0];upd()};$("sw").appendChild(b)});
-
-function fit(){var W=img?img.naturalWidth:1200,H=img?img.naturalHeight:800,m=1800,k=Math.min(1,m/Math.max(W,H));cv.width=Math.round(W*k);cv.height=Math.round(H*k)}
+/* choix de la voiture */
+function press(el){[].forEach.call($("scenes").children,function(x){x.setAttribute("aria-pressed","false")});if(el)el.setAttribute("aria-pressed","true")}
+var mine=document.createElement("label");mine.setAttribute("for","file");mine.innerHTML='<span class="ph">📷</span>Ma voiture';mine.setAttribute("aria-pressed","false");$("scenes").appendChild(mine);
+Object.keys(SCENES).forEach(function(k,i){var S=SCENES[k],b=document.createElement("button");b.type="button";b.innerHTML='<img src="'+S.src+'" alt="" loading="lazy">'+S.label;b.setAttribute("aria-pressed","false");
+ b.onclick=function(){press(b);load(S.src,S.preset)};$("scenes").appendChild(b);if(i===0)b.dataset.first="1"});
+function fit(){var W=img?img.naturalWidth||1600:1600,H=img?img.naturalHeight||1000:1000,m=1800,k=Math.min(1,m/Math.max(W,H));cv.width=Math.round(W*k);cv.height=Math.round(H*k)}
 function lines(){return [$("t1").value.trim(),$("t2").value.trim()].filter(Boolean)}
-function paintFor(w,h,col){if(col==="chrome"){var g=ctx.createLinearGradient(-w/2,-h/2,w/2,h/2);g.addColorStop(0,"#e9edf3");g.addColorStop(.3,"#8d96a6");g.addColorStop(.55,"#f8fafc");g.addColorStop(1,"#9aa3b2");return g}
- if(col==="holo"){var g2=ctx.createLinearGradient(-w/2,0,w/2,0);g2.addColorStop(0,"#ff7ad9");g2.addColorStop(.35,"#7af0ff");g2.addColorStop(.65,"#fff27a");g2.addColorStop(1,"#b57aff");return g2}return col}
-function igLogo(x,y,s,paint){ctx.save();ctx.strokeStyle=paint;ctx.fillStyle=paint;ctx.lineWidth=s*.1;var r=s*.3,a=s*.05,b=s*.95;ctx.translate(x,y);
- ctx.beginPath();ctx.moveTo(a+r,a);ctx.arcTo(b,a,b,b,r);ctx.arcTo(b,b,a,b,r);ctx.arcTo(a,b,a,a,r);ctx.arcTo(a,a,b,a,r);ctx.closePath();ctx.stroke();
- ctx.beginPath();ctx.arc(s/2,s/2,s*.22,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.arc(s*.74,s*.26,s*.055,0,Math.PI*2);ctx.fill();ctx.restore()}
-var box={w:0,h:0};
-function draw(){ctx.clearRect(0,0,cv.width,cv.height);
- if(img)ctx.drawImage(img,0,0,cv.width,cv.height);else{var g=ctx.createLinearGradient(0,0,0,cv.height);g.addColorStop(0,"#1b0b38");g.addColorStop(1,"#07020f");ctx.fillStyle=g;ctx.fillRect(0,0,cv.width,cv.height)}
- var L=lines();if(!L.length&&!$("ig").checked)return;
- var base=100,f=st.font;ctx.font=base+"px '"+f+"'";
- var hs=[1,.75],ws=L.map(function(t,i){ctx.font=(base*hs[i])+"px '"+f+"'";return ctx.measureText(t).width});
- var logo=$("ig").checked,ls=logo?base*1.05:0,gap=logo&&L.length?base*.28:0;
- var totH=L.length?base*(L.length>1?1+.75*1.05:1):ls;var textW=Math.max.apply(null,ws.concat([0]));
- var W0=ls+gap+textW,H0=Math.max(totH,ls);
- var target=cv.width*st.size,k=target/W0;
- box.w=W0*k;box.h=H0*k;
- ctx.save();ctx.translate(st.x*cv.width,st.y*cv.height);ctx.rotate(st.rot*Math.PI/180);ctx.transform(1,0,Math.tan(st.skew*Math.PI/180),1,0,0);ctx.scale(k,k);
- ctx.translate(-W0/2,-H0/2);var paint=paintFor(W0,H0,st.col);
- ctx.shadowColor="rgba(0,0,0,.35)";ctx.shadowBlur=3/k;ctx.shadowOffsetY=1.2/k;
- if(logo)igLogo(0,(H0-ls)/2,ls,paint);
- ctx.fillStyle=paint;ctx.textBaseline="alphabetic";
- var y=(H0-totH)/2;L.forEach(function(t,i){var s=base*hs[i];ctx.font=s+"px '"+f+"'";var x=ls+gap+(textW-ws[i])/2;y+=s*(i?1.05:.82);ctx.fillText(t,x,y);if(!i)y+=s*.18});
- ctx.restore()}
-function price(){var L=+$("len").value,p=L<=30?5:L<=50?10:25,fx=(st.col==="chrome"||st.col==="holo")?(L<=30?1:L<=50?2.5:5):0;
- return{p:p,fx:fx,tot:p+fx}}
+function paintFor(c,w,h,col){if(col==="chrome"){var g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,"#e9edf3");g.addColorStop(.3,"#8d96a6");g.addColorStop(.55,"#f8fafc");g.addColorStop(1,"#9aa3b2");return g}
+ if(col==="holo"){var g2=c.createLinearGradient(0,0,w,0);g2.addColorStop(0,"#ff7ad9");g2.addColorStop(.35,"#7af0ff");g2.addColorStop(.65,"#fff27a");g2.addColorStop(1,"#b57aff");return g2}return col}
+function igLogo(c,x,y,s,paint){c.save();c.translate(x,y);c.strokeStyle=paint;c.fillStyle=paint;c.lineWidth=s*.1;var r=s*.3,a=s*.05,b=s*.95;
+ c.beginPath();c.moveTo(a+r,a);c.arcTo(b,a,b,b,r);c.arcTo(b,b,a,b,r);c.arcTo(a,b,a,a,r);c.arcTo(a,a,b,a,r);c.closePath();c.stroke();
+ c.beginPath();c.arc(s/2,s/2,s*.22,0,Math.PI*2);c.stroke();c.beginPath();c.arc(s*.74,s*.26,s*.055,0,Math.PI*2);c.fill();c.restore()}
+/* 1. le sticker à plat, dans un canevas à part */
+function renderFlat(){var L=lines(),logo=$("ig").checked;var f=st.font,base=100,hs=[1,.75];
+ octx.font=base+"px '"+f+"'";var ws=L.map(function(t,i){octx.font=(base*hs[i])+"px '"+f+"'";return octx.measureText(t).width});
+ var ls=logo?base*1.05:0,gap=logo&&L.length?base*.28:0,totH=L.length?base*(L.length>1?1+.75*1.05:1):ls,textW=Math.max.apply(null,ws.concat([0]));
+ var W0=Math.max(ls+gap+textW,1),H0=Math.max(totH,ls,1),pad=base*.12,k=Math.min(4,1400/(W0+2*pad));
+ off.width=Math.ceil((W0+2*pad)*k);off.height=Math.ceil((H0+2*pad)*k);octx.clearRect(0,0,off.width,off.height);
+ if(!L.length&&!logo){st.aspect=4;return false}
+ octx.save();octx.scale(k,k);octx.translate(pad,pad);var paint=paintFor(octx,W0,H0,st.col);
+ octx.shadowColor="rgba(0,0,0,.35)";octx.shadowBlur=3*k;octx.shadowOffsetY=1.2*k;
+ if(logo)igLogo(octx,0,(H0-ls)/2,ls,paint);octx.fillStyle=paint;octx.textBaseline="alphabetic";
+ var y=(H0-totH)/2;L.forEach(function(t,i){var s=base*hs[i];octx.font=s+"px '"+f+"'";var x=ls+gap+(textW-ws[i])/2;y+=s*(i?1.05:.82);octx.fillText(t,x,y);if(!i)y+=s*.18});
+ octx.restore();st.aspect=off.width/off.height;return true}
+/* 2. les 4 coins sur l'image */
+function corners(){var w=st.size*cv.width,h=w/st.aspect,cx=st.x*cv.width,cy=st.y*cv.height,c=Math.cos(st.rot*Math.PI/180),s=Math.sin(st.rot*Math.PI/180);
+ return BASE.map(function(B,i){var lx=(B[0]+st.o[i][0])*w,ly=(B[1]+st.o[i][1])*h;return[cx+lx*c-ly*s,cy+lx*s+ly*c]})}
+function setCorner(i,P){var w=st.size*cv.width,h=w/st.aspect,cx=st.x*cv.width,cy=st.y*cv.height,c=Math.cos(st.rot*Math.PI/180),s=Math.sin(st.rot*Math.PI/180),dx=P[0]-cx,dy=P[1]-cy;
+ var lx=dx*c+dy*s,ly=-dx*s+dy*c;st.o[i]=[lx/w-BASE[i][0],ly/h-BASE[i][1]]}
+/* 3. perspective : carré -> quadrilatère, découpé en petits triangles */
+function sq2q(q){var x0=q[0][0],y0=q[0][1],x1=q[1][0],y1=q[1][1],x2=q[2][0],y2=q[2][1],x3=q[3][0],y3=q[3][1];
+ var dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3,g=0,h=0,den=dx1*dy2-dx2*dy1;
+ if(Math.abs(dx3)>1e-9||Math.abs(dy3)>1e-9){if(Math.abs(den)<1e-9)den=1e-9;g=(dx3*dy2-dx2*dy3)/den;h=(dx1*dy3-dx3*dy1)/den}
+ var a=x1-x0+g*x1,b=x3-x0+h*x3,d=y1-y0+g*y1,e=y3-y0+h*y3;
+ return function(u,v){var z=g*u+h*v+1;return[(a*u+b*v+x0)/z,(d*u+e*v+y0)/z]}}
+function tri(src,s0,s1,s2,d0,d1,d2){var cx=(d0[0]+d1[0]+d2[0])/3,cy=(d0[1]+d1[1]+d2[1])/3;function gr(p){var dx=p[0]-cx,dy=p[1]-cy,l=Math.hypot(dx,dy)||1;return[p[0]+dx/l*.9,p[1]+dy/l*.9]}
+ var e0=gr(d0),e1=gr(d1),e2=gr(d2);ctx.save();ctx.beginPath();ctx.moveTo(e0[0],e0[1]);ctx.lineTo(e1[0],e1[1]);ctx.lineTo(e2[0],e2[1]);ctx.closePath();ctx.clip();
+ var sx1=s1[0]-s0[0],sy1=s1[1]-s0[1],sx2=s2[0]-s0[0],sy2=s2[1]-s0[1],dx1=d1[0]-d0[0],dy1=d1[1]-d0[1],dx2=d2[0]-d0[0],dy2=d2[1]-d0[1],det=sx1*sy2-sx2*sy1;if(Math.abs(det)<1e-9){ctx.restore();return}
+ var A=(dx1*sy2-dx2*sy1)/det,C=(dx2*sx1-dx1*sx2)/det,B=(dy1*sy2-dy2*sy1)/det,D=(dy2*sx1-dy1*sx2)/det;
+ ctx.transform(A,B,C,D,d0[0]-A*s0[0]-C*s0[1],d0[1]-B*s0[0]-D*s0[1]);ctx.drawImage(src,0,0);ctx.restore()}
+function warp(q){var M=sq2q(q),N=14,R=6,W=off.width,H=off.height,P=[];for(var j=0;j<=R;j++){P[j]=[];for(var i=0;i<=N;i++)P[j][i]=M(i/N,j/R)}
+ for(j=0;j<R;j++)for(i=0;i<N;i++){var s00=[i/N*W,j/R*H],s10=[(i+1)/N*W,j/R*H],s01=[i/N*W,(j+1)/R*H],s11=[(i+1)/N*W,(j+1)/R*H];
+  tri(off,s00,s10,s11,P[j][i],P[j][i+1],P[j+1][i+1]);tri(off,s00,s11,s01,P[j][i],P[j+1][i+1],P[j+1][i])}}
+var HR=function(){return 10*cv.width/cv.getBoundingClientRect().width};
+function draw(handles){if(handles===undefined)handles=true;ctx.clearRect(0,0,cv.width,cv.height);
+ if(img)ctx.drawImage(img,0,0,cv.width,cv.height);else{ctx.fillStyle="#120626";ctx.fillRect(0,0,cv.width,cv.height)}
+ if(!renderFlat())return;var q=corners();warp(q);
+ if(handles){var r=HR();ctx.save();ctx.strokeStyle="rgba(255,255,255,.75)";ctx.setLineDash([r*.5,r*.4]);ctx.lineWidth=r*.15;ctx.beginPath();q.forEach(function(p,i){i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])});ctx.closePath();ctx.stroke();ctx.setLineDash([]);
+  q.forEach(function(p){ctx.beginPath();ctx.arc(p[0],p[1],r,0,Math.PI*2);ctx.fillStyle="#ff2e93";ctx.fill();ctx.lineWidth=r*.25;ctx.strokeStyle="#fff";ctx.stroke()});ctx.restore()}}
+function price(){var L=+$("len").value,p=L<=30?5:L<=50?10:25,fx=(st.col==="chrome"||st.col==="holo")?(L<=30?1:L<=50?2.5:5):0;return{p:p,fx:fx,tot:p+fx}}
 function chf(n){return n.toFixed(2).replace(".",",")+" CHF"}
-function upd(){$("lenv").textContent=$("len").value+" cm";$("rotv").textContent=st.rot+"°";$("cname").textContent=st.colName;
+function upd(){$("lenv").textContent=$("len").value+" cm";$("rotv").textContent=Math.round(st.rot)+"°";$("cname").textContent=st.colName;
  var P=price();$("pv").textContent=chf(P.tot);$("pdet").textContent="Sticker "+chf(P.p)+(P.fx?" · effet +"+chf(P.fx):"")+" · hors livraison";
  var msg="Salut Papsticks ! J’aimerais ce sticker :\n• Texte : "+lines().join(" / ")+"\n• Logo Instagram : "+($("ig").checked?"oui":"non")+"\n• Police : "+st.font+"\n• Couleur : "+st.colName+"\n• Longueur : "+$("len").value+" cm\n(J’ai fait l’aperçu sur papsticks.com, je t’envoie l’image.)";
  $("wa").href="https://wa.me/41763743623?text="+encodeURIComponent(msg);draw()}
+function sync(){$("sz").value=Math.round(st.size*100);$("rot").value=Math.round(st.rot);$("rotv").textContent=Math.round(st.rot)+"°"}
 ["t1","t2","ig","len"].forEach(function(i){$(i).addEventListener("input",upd)});
 $("font").onchange=function(){st.font=this.value;document.fonts.load("100px '"+st.font+"'").then(upd,upd)};
 $("sz").oninput=function(){st.size=this.value/100;draw()};
 $("rot").oninput=function(){st.rot=+this.value;upd()};
-$("sk").oninput=function(){st.skew=+this.value;draw()};
-function load(src,demo){var im=new Image();im.onload=function(){img=im;fit();$("empty").hidden=true;if(demo){st.x=.4;st.y=.64;st.size=.24;st.rot=6;$("rot").value=6}draw()};im.src=src}
-$("file").onchange=function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){load(r.result)};r.readAsDataURL(f);this.value=""};
-$("demo").onclick=function(){load("/demo-voiture.jpg",true);$("sz").value=24};
-/* glisser, pincer */
+$("reset").onclick=function(){st.o=[[0,0],[0,0],[0,0],[0,0]];st.rot=0;sync();draw()};
+function apply(pr){if(!pr)return;st.x=pr.x;st.y=pr.y;st.size=pr.size;st.rot=pr.rot||0;st.o=JSON.parse(JSON.stringify(pr.o||[[0,0],[0,0],[0,0],[0,0]]));sync();var cb=$("sw").querySelector('[title="'+(pr.col||"Blanc")+'"]');if(cb&&(pr.col||st.colName==="Noir"))cb.click()}
+function load(src,preset){var im=new Image();im.onload=function(){img=im;fit();apply(preset);draw()};im.src=src}
+$("file").onchange=function(){var f=this.files&&this.files[0];if(!f)return;press(mine);var r=new FileReader();r.onload=function(){load(r.result,{x:.5,y:.5,size:.4,rot:0})};r.readAsDataURL(f);this.value=""};
+/* glisser, tirer un coin, pincer */
 var pts={},start=null;
-function pos(e){var r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height}}
-cv.addEventListener("pointerdown",function(e){cv.setPointerCapture(e.pointerId);pts[e.pointerId]=pos(e);cv.classList.add("drag");snap()});
-function snap(){var k=Object.keys(pts);if(k.length===1){var p=pts[k[0]];start={m:1,px:p.x,py:p.y,x:st.x,y:st.y}}else if(k.length>=2){var a=pts[k[0]],b=pts[k[1]];start={m:2,d:Math.hypot(a.x-b.x,(a.y-b.y)*cv.height/cv.width),an:Math.atan2((b.y-a.y)*cv.height,(b.x-a.x)*cv.width),size:st.size,rot:st.rot,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2,x:st.x,y:st.y}}}
-cv.addEventListener("pointermove",function(e){if(!pts[e.pointerId])return;pts[e.pointerId]=pos(e);var k=Object.keys(pts);
- if(start&&start.m===1&&k.length===1){var p=pts[k[0]];st.x=Math.min(1,Math.max(0,start.x+p.x-start.px));st.y=Math.min(1,Math.max(0,start.y+p.y-start.py))}
- else if(start&&start.m===2&&k.length>=2){var a=pts[k[0]],b=pts[k[1]],d=Math.hypot(a.x-b.x,(a.y-b.y)*cv.height/cv.width),an=Math.atan2((b.y-a.y)*cv.height,(b.x-a.x)*cv.width);
-  st.size=Math.min(1,Math.max(.05,start.size*d/start.d));st.rot=Math.round(Math.max(-45,Math.min(45,start.rot+(an-start.an)*180/Math.PI)));
-  st.x=start.x+(a.x+b.x)/2-start.cx;st.y=start.y+(a.y+b.y)/2-start.cy;$("sz").value=Math.round(st.size*100);$("rot").value=st.rot;$("rotv").textContent=st.rot+"°"}
+function pos(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*cv.width,(e.clientY-r.top)/r.height*cv.height]}
+function hitCorner(p){var q=corners(),r=HR()*2.2,best=-1,bd=1e9;q.forEach(function(c,i){var d=Math.hypot(c[0]-p[0],c[1]-p[1]);if(d<r&&d<bd){bd=d;best=i}});return best}
+cv.addEventListener("pointerdown",function(e){e.preventDefault();cv.setPointerCapture(e.pointerId);pts[e.pointerId]=pos(e);cv.classList.add("drag");snap(true)});
+function snap(fresh){var k=Object.keys(pts);if(k.length===1){var p=pts[k[0]],ci=fresh?hitCorner(p):-1;start=ci>=0?{m:"c",i:ci}:{m:1,p:p,x:st.x,y:st.y}}
+ else if(k.length>=2){var a=pts[k[0]],b=pts[k[1]];start={m:2,d:Math.hypot(a[0]-b[0],a[1]-b[1]),an:Math.atan2(b[1]-a[1],b[0]-a[0]),size:st.size,rot:st.rot,c:[(a[0]+b[0])/2,(a[1]+b[1])/2],x:st.x,y:st.y}}}
+cv.addEventListener("pointermove",function(e){if(!pts[e.pointerId])return;pts[e.pointerId]=pos(e);var k=Object.keys(pts);if(!start)return;
+ if(start.m==="c"&&k.length===1){setCorner(start.i,pts[k[0]])}
+ else if(start.m===1&&k.length===1){var p=pts[k[0]];st.x=Math.min(1,Math.max(0,start.x+(p[0]-start.p[0])/cv.width));st.y=Math.min(1,Math.max(0,start.y+(p[1]-start.p[1])/cv.height))}
+ else if(start.m===2&&k.length>=2){var a=pts[k[0]],b=pts[k[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]),an=Math.atan2(b[1]-a[1],b[0]-a[0]);
+  st.size=Math.min(1.2,Math.max(.05,start.size*d/start.d));st.rot=Math.max(-90,Math.min(90,start.rot+(an-start.an)*180/Math.PI));
+  st.x=start.x+((a[0]+b[0])/2-start.c[0])/cv.width;st.y=start.y+((a[1]+b[1])/2-start.c[1])/cv.height;sync()}
  draw()});
-function up(e){delete pts[e.pointerId];if(!Object.keys(pts).length){start=null;cv.classList.remove("drag")}else snap()}
+function up(e){delete pts[e.pointerId];if(!Object.keys(pts).length){start=null;cv.classList.remove("drag")}else snap(false)}
 cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
-cv.addEventListener("wheel",function(e){if(!img)return;e.preventDefault();st.size=Math.min(1,Math.max(.05,st.size*(e.deltaY<0?1.06:.94)));$("sz").value=Math.round(st.size*100);draw()},{passive:false});
-$("dl").onclick=function(){cv.toBlob(function(b){if(!b)return;var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="apercu-papsticks.jpg";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)},"image/jpeg",.9)};
-fit();document.fonts.load("100px 'Audiowide'").then(upd,upd);
+cv.addEventListener("wheel",function(e){e.preventDefault();st.size=Math.min(1.2,Math.max(.05,st.size*(e.deltaY<0?1.06:.94)));sync();draw()},{passive:false});
+$("dl").onclick=function(){draw(false);cv.toBlob(function(b){draw();if(!b)return;var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="apercu-papsticks.jpg";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)},"image/jpeg",.9)};
+addEventListener("resize",function(){draw()});
+fit();document.fonts.load("100px 'Audiowide'").then(function(){var f=$("scenes").querySelector('[data-first]')||$("scenes").children[1];f.click();upd()},function(){upd()});
 })();
 </script>
 </body>
