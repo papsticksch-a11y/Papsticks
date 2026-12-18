@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Essaie ton sticker sur ta voiture – aperçu gratuit | Papsticks</title>
+<meta name="description" content="Envoie la photo de ta voiture et vois ton sticker Instagram ou ton lettrage dessus avant de commander : texte, police, couleur, chrome ou holographique. Gratuit, la photo reste sur ton téléphone.">
+<link rel="canonical" href="https://papsticks.com/essayer-sur-ma-voiture/">
+<meta name="theme-color" content="#120626">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Papsticks"><meta property="og:locale" content="fr_CH">
+<meta property="og:url" content="https://papsticks.com/essayer-sur-ma-voiture/">
+<meta property="og:title" content="Essaie ton sticker sur ta voiture – Papsticks">
+<meta property="og:description" content="Ta photo, ton texte, ta couleur : vois le résultat avant de commander.">
+<meta property="og:image" content="https://papsticks.com/og.jpg">
+<link rel="icon" type="image/png" href="/apple-touch-icon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Essaie ton sticker sur ta voiture","url":"https://papsticks.com/essayer-sur-ma-voiture/","applicationCategory":"DesignApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CHF"},"provider":{"@type":"Organization","name":"Papsticks","url":"https://papsticks.com/"}}</script>
+<style>
+@font-face{font-family:'Audiowide';font-display:swap;src:url(/fonts/audiowide.woff) format('woff')}
+@font-face{font-family:'Rajdhani';font-weight:500;font-display:swap;src:url(/fonts/rajdhani-500.woff) format('woff')}
+@font-face{font-family:'Rajdhani';font-weight:700;font-display:swap;src:url(/fonts/rajdhani-700.woff) format('woff')}
+@font-face{font-family:'Bebas Neue';font-display:swap;src:url(/fonts/bebas-neue.woff) format('woff')}
+@font-face{font-family:'Russo One';font-display:swap;src:url(/fonts/russo-one.woff) format('woff')}
+@font-face{font-family:'Righteous';font-display:swap;src:url(/fonts/righteous.woff) format('woff')}
+@font-face{font-family:'Racing Sans One';font-display:swap;src:url(/fonts/racing-sans-one.woff) format('woff')}
+@font-face{font-family:'Bungee';font-display:swap;src:url(/fonts/bungee.woff) format('woff')}
+@font-face{font-family:'Orbitron';font-weight:800;font-display:swap;src:url(/fonts/orbitron-800.woff) format('woff')}
+@font-face{font-family:'Permanent Marker';font-display:swap;src:url(/fonts/permanent-marker.woff) format('woff')}
+@font-face{font-family:'Pacifico';font-display:swap;src:url(/fonts/pacifico.woff) format('woff')}
+@font-face{font-family:'Lobster';font-display:swap;src:url(/fonts/lobster.woff) format('woff')}
+:root{color-scheme:dark;--pink:#ff2e93;--violet:#8b5cf6;--turq:#19e3d6;--ink:#fdf4ff;--muted:#b9a9e0;--card:rgba(20,10,48,.86);--line:rgba(139,92,246,.55);--bg:#120626}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(255,46,147,.18),transparent 60%),radial-gradient(900px 500px at -10% 20%,rgba(139,92,246,.22),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:500 17px/1.5 Rajdhani,system-ui,sans-serif}
+a{color:var(--turq)}
+.wrap{max-width:1100px;margin:0 auto;padding:16px 16px 40px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.logo{font:400 24px Audiowide,sans-serif;color:var(--ink);text-decoration:none;letter-spacing:.04em}.logo span{color:var(--pink)}
+nav.crumb{font-size:15px;color:var(--muted)}nav.crumb a{color:var(--muted)}
+h1{font:400 clamp(26px,5.5vw,38px)/1.15 Audiowide,sans-serif;margin:.2em 0 .25em;background:linear-gradient(90deg,var(--ink),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:0 0 14px;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:16px;align-items:start}
+@media (max-width:820px){.app{grid-template-columns:1fr}}
+.stage{position:relative;background:#07020f;border:2px solid var(--line);border-radius:16px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage canvas{display:block;width:100%;height:auto;cursor:grab}
+.stage canvas.drag{cursor:grabbing}
+.empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;background:rgba(7,2,15,.78)}
+.empty[hidden]{display:none}
+.tip{font-size:14px;color:var(--muted);margin:6px 2px 0}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px}
+fieldset{border:0;margin:0 0 12px;padding:0}
+legend,label.l{display:block;font-weight:700;color:var(--pink);text-transform:uppercase;letter-spacing:.05em;font-size:14px;margin-bottom:5px}
+input[type=text],select{width:100%;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:#0e0520;color:var(--ink);font:600 17px Rajdhani,sans-serif}
+input[type=text]+input[type=text]{margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--pink)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.row b{font-size:16px}
+.sw{display:flex;flex-wrap:wrap;gap:7px}
+.sw button{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.25);cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{outline:3px solid var(--turq);outline-offset:2px}
+.chk{display:flex;align-items:center;gap:8px;font-weight:600}
+.chk input{width:20px;height:20px;accent-color:var(--pink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 18px;border-radius:999px;border:0;background:linear-gradient(90deg,var(--pink),var(--violet));color:#fff;font:700 17px Rajdhani,sans-serif;text-decoration:none;cursor:pointer;letter-spacing:.02em}
+.btn.ghost{background:transparent;border:2px solid var(--turq);color:var(--turq)}
+.btn.small{padding:8px 14px;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.price{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;margin-top:4px;font-weight:700;font-size:19px}
+.price small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.how{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.how div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.how b{color:var(--turq);font-family:Audiowide,sans-serif;font-weight:400;margin-right:6px}
+footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}footer a{color:var(--muted)}
+input[type=file]{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="logo" href="/">PAP<span>STICKS</span></a><nav class="crumb"><a href="/">Accueil</a> › Essaie sur ta voiture</nav></header>
+<h1>Essaie ton sticker sur ta voiture</h1>
+<p class="lead">Prends ta voiture en photo, écris ton texte et place-le où tu veux. Ta photo reste sur ton téléphone : rien n’est envoyé.</p>
+
+<div class="app">
+ <div>
+  <div class="stage" id="stage">
+   <canvas id="cv" width="1200" height="800" aria-label="Aperçu du sticker sur la photo de la voiture"></canvas>
+   <div class="empty" id="empty">
+    <label class="btn" for="file">📷 Ma voiture en photo</label>
+    <button class="btn ghost small" type="button" id="demo">Essayer avec notre GT-R</button>
+   </div>
+  </div>
+  <p class="tip">Glisse le sticker avec le doigt ou la souris. À deux doigts, tu peux l’agrandir et le tourner.</p>
+  <div class="btns">
+   <label class="btn ghost small" for="file">Changer de photo</label>
+   <button class="btn ghost small" type="button" id="dl">⬇ Enregistrer l’aperçu</button>
+  </div>
+  <input type="file" id="file" accept="image/*">
+ </div>
+
+ <div class="panel">
+  <fieldset><legend>Ton texte</legend>
+   <input type="text" id="t1" value="@papsticks" maxlength="40" aria-label="Ligne 1">
+   <input type="text" id="t2" value="" maxlength="40" placeholder="2e ligne (facultatif)" aria-label="Ligne 2">
+  </fieldset>
+  <fieldset><label class="chk"><input type="checkbox" id="ig" checked> Logo Instagram devant le texte</label></fieldset>
+  <fieldset><label class="l" for="font">Police</label><select id="font"></select></fieldset>
+  <fieldset><legend>Couleur</legend><div class="sw" id="sw"></div><p class="tip" id="cname"></p></fieldset>
+  <fieldset><div class="row"><label class="l" for="len">Longueur réelle</label><b id="lenv"></b></div>
+   <input type="range" id="len" min="10" max="100" step="1" value="30"></fieldset>
+  <fieldset><div class="row"><label class="l" for="sz">Taille sur la photo</label></div>
+   <input type="range" id="sz" min="5" max="100" step="1" value="40"></fieldset>
+  <fieldset><div class="row"><label class="l" for="rot">Rotation</label><b id="rotv">0°</b></div>
+   <input type="range" id="rot" min="-45" max="45" step="1" value="0"></fieldset>
+  <fieldset><div class="row"><label class="l" for="sk">Inclinaison (vitre en biais)</label></div>
+   <input type="range" id="sk" min="-40" max="40" step="1" value="0"></fieldset>
+  <div class="price"><div>Prix indicatif<small id="pdet"></small></div><span id="pv"></span></div>
+  <div class="btns">
+   <a class="btn" id="order" href="/?nointro&amp;cat=stk">Commander ce sticker</a>
+   <a class="btn ghost" id="wa" href="#" target="_blank" rel="noopener">Demander sur WhatsApp</a>
+  </div>
+  <p class="tip">Sur la page de commande, recopie ton texte, ta police, ta couleur et ta longueur. Pour un lettrage plus grand ou un logo, demande un devis sur WhatsApp.</p>
+ </div>
+</div>
+
+<div class="how">
+ <div><b>1</b>Prends ta voiture en photo, bien de face ou de derrière.</div>
+ <div><b>2</b>Écris ton texte, choisis la police, la couleur et l’effet.</div>
+ <div><b>3</b>Place le sticker, enregistre l’aperçu et commande.</div>
+</div>
+
+<footer><p><strong>Papsticks</strong> · stickers et flocage découpés à la main · Ménières (FR), Suisse · <a href="https://wa.me/41763743623">WhatsApp</a> · <a href="https://www.instagram.com/pap_sticks">Instagram</a> · <a href="/questions-frequentes/">Questions fréquentes</a><br>L’aperçu est une simulation : la couleur réelle du vinyle peut varier légèrement.</p></footer>
+</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var cv=$("cv"),ctx=cv.getContext("2d"),img=null;
+var FONTS=["Audiowide","Bebas Neue","Russo One","Righteous","Racing Sans One","Bungee","Orbitron","Permanent Marker","Pacifico","Lobster","Rajdhani"];
+var COLS=[["Blanc","#f6f6f6"],["Noir","#111"],["Rouge","#d92b27"],["Rose","#ff4fa3"],["Violet","#7a3fd1"],["Bleu","#2f74c4"],["Bleu ciel","#63c6e3"],["Turquoise","#2ec2c2"],["Vert","#17b04e"],["Jaune","#f5bc0d"],["Orange","#f07a12"],["Argent","#a5a6aa"],["Or","#b99a4c"],["Chrome","chrome"],["Holographique","holo"]];
+var st={x:.5,y:.45,size:.4,rot:0,skew:0,font:"Audiowide",col:"#f6f6f6",colName:"Blanc"};
+FONTS.forEach(function(f){var o=document.createElement("option");o.value=f;o.textContent=f;o.style.fontFamily=f;$("font").appendChild(o)});
+COLS.forEach(function(c,i){var b=document.createElement("button");b.type="button";b.title=c[0];b.setAttribute("aria-label",c[0]);
+ b.style.background=c[1]==="chrome"?"linear-gradient(135deg,#e9edf3,#8d96a6 40%,#f8fafc 60%,#9aa3b2)":c[1]==="holo"?"linear-gradient(135deg,#ff7ad9,#7af0ff 35%,#fff27a 65%,#b57aff)":c[1];
+ b.setAttribute("aria-pressed",i===0?"true":"false");
+ b.onclick=function(){[].forEach.call($("sw").children,function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");st.col=c[1];st.colName=c[0];upd()};$("sw").appendChild(b)});
+
+function fit(){var W=img?img.naturalWidth:1200,H=img?img.naturalHeight:800,m=1800,k=Math.min(1,m/Math.max(W,H));cv.width=Math.round(W*k);cv.height=Math.round(H*k)}
+function lines(){return [$("t1").value.trim(),$("t2").value.trim()].filter(Boolean)}
+function paintFor(w,h,col){if(col==="chrome"){var g=ctx.createLinearGradient(-w/2,-h/2,w/2,h/2);g.addColorStop(0,"#e9edf3");g.addColorStop(.3,"#8d96a6");g.addColorStop(.55,"#f8fafc");g.addColorStop(1,"#9aa3b2");return g}
+ if(col==="holo"){var g2=ctx.createLinearGradient(-w/2,0,w/2,0);g2.addColorStop(0,"#ff7ad9");g2.addColorStop(.35,"#7af0ff");g2.addColorStop(.65,"#fff27a");g2.addColorStop(1,"#b57aff");return g2}return col}
+function igLogo(x,y,s,paint){ctx.save();ctx.strokeStyle=paint;ctx.fillStyle=paint;ctx.lineWidth=s*.1;var r=s*.3,a=s*.05,b=s*.95;ctx.translate(x,y);
+ ctx.beginPath();ctx.moveTo(a+r,a);ctx.arcTo(b,a,b,b,r);ctx.arcTo(b,b,a,b,r);ctx.arcTo(a,b,a,a,r);ctx.arcTo(a,a,b,a,r);ctx.closePath();ctx.stroke();
+ ctx.beginPath();ctx.arc(s/2,s/2,s*.22,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.arc(s*.74,s*.26,s*.055,0,Math.PI*2);ctx.fill();ctx.restore()}
+var box={w:0,h:0};
+function draw(){ctx.clearRect(0,0,cv.width,cv.height);
+ if(img)ctx.drawImage(img,0,0,cv.width,cv.height);else{var g=ctx.createLinearGradient(0,0,0,cv.height);g.addColorStop(0,"#1b0b38");g.addColorStop(1,"#07020f");ctx.fillStyle=g;ctx.fillRect(0,0,cv.width,cv.height)}
+ var L=lines();if(!L.length&&!$("ig").checked)return;
+ var base=100,f=st.font;ctx.font=base+"px '"+f+"'";
+ var hs=[1,.75],ws=L.map(function(t,i){ctx.font=(base*hs[i])+"px '"+f+"'";return ctx.measureText(t).width});
+ var logo=$("ig").checked,ls=logo?base*1.05:0,gap=logo&&L.length?base*.28:0;
+ var totH=L.length?base*(L.length>1?1+.75*1.05:1):ls;var textW=Math.max.apply(null,ws.concat([0]));
+ var W0=ls+gap+textW,H0=Math.max(totH,ls);
+ var target=cv.width*st.size,k=target/W0;
+ box.w=W0*k;box.h=H0*k;
+ ctx.save();ctx.translate(st.x*cv.width,st.y*cv.height);ctx.rotate(st.rot*Math.PI/180);ctx.transform(1,0,Math.tan(st.skew*Math.PI/180),1,0,0);ctx.scale(k,k);
+ ctx.translate(-W0/2,-H0/2);var paint=paintFor(W0,H0,st.col);
+ ctx.shadowColor="rgba(0,0,0,.35)";ctx.shadowBlur=3/k;ctx.shadowOffsetY=1.2/k;
+ if(logo)igLogo(0,(H0-ls)/2,ls,paint);
+ ctx.fillStyle=paint;ctx.textBaseline="alphabetic";
+ var y=(H0-totH)/2;L.forEach(function(t,i){var s=base*hs[i];ctx.font=s+"px '"+f+"'";var x=ls+gap+(textW-ws[i])/2;y+=s*(i?1.05:.82);ctx.fillText(t,x,y);if(!i)y+=s*.18});
+ ctx.restore()}
+function price(){var L=+$("len").value,p=L<=30?5:L<=50?10:25,fx=(st.col==="chrome"||st.col==="holo")?(L<=30?1:L<=50?2.5:5):0;
+ return{p:p,fx:fx,tot:p+fx}}
+function chf(n){return n.toFixed(2).replace(".",",")+" CHF"}
+function upd(){$("lenv").textContent=$("len").value+" cm";$("rotv").textContent=st.rot+"°";$("cname").textContent=st.colName;
+ var P=price();$("pv").textContent=chf(P.tot);$("pdet").textContent="Sticker "+chf(P.p)+(P.fx?" · effet +"+chf(P.fx):"")+" · hors livraison";
+ var msg="Salut Papsticks ! J’aimerais ce sticker :\n• Texte : "+lines().join(" / ")+"\n• Logo Instagram : "+($("ig").checked?"oui":"non")+"\n• Police : "+st.font+"\n• Couleur : "+st.colName+"\n• Longueur : "+$("len").value+" cm\n(J’ai fait l’aperçu sur papsticks.com, je t’envoie l’image.)";
+ $("wa").href="https://wa.me/41763743623?text="+encodeURIComponent(msg);draw()}
+["t1","t2","ig","len"].forEach(function(i){$(i).addEventListener("input",upd)});
+$("font").onchange=function(){st.font=this.value;document.fonts.load("100px '"+st.font+"'").then(upd,upd)};
+$("sz").oninput=function(){st.size=this.value/100;draw()};
+$("rot").oninput=function(){st.rot=+this.value;upd()};
+$("sk").oninput=function(){st.skew=+this.value;draw()};
+function load(src,demo){var im=new Image();im.onload=function(){img=im;fit();$("empty").hidden=true;if(demo){st.x=.81;st.y=.71;st.size=.17;st.rot=-3;$("rot").value=-3}draw()};im.src=src}
+$("file").onchange=function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){load(r.result)};r.readAsDataURL(f);this.value=""};
+$("demo").onclick=function(){load("/bg-pc.jpg",true);$("sz").value=17};
+/* glisser, pincer */
+var pts={},start=null;
+function pos(e){var r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height}}
+cv.addEventListener("pointerdown",function(e){cv.setPointerCapture(e.pointerId);pts[e.pointerId]=pos(e);cv.classList.add("drag");snap()});
+function snap(){var k=Object.keys(pts);if(k.length===1){var p=pts[k[0]];start={m:1,px:p.x,py:p.y,x:st.x,y:st.y}}else if(k.length>=2){var a=pts[k[0]],b=pts[k[1]];start={m:2,d:Math.hypot(a.x-b.x,(a.y-b.y)*cv.height/cv.width),an:Math.atan2((b.y-a.y)*cv.height,(b.x-a.x)*cv.width),size:st.size,rot:st.rot,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2,x:st.x,y:st.y}}}
+cv.addEventListener("pointermove",function(e){if(!pts[e.pointerId])return;pts[e.pointerId]=pos(e);var k=Object.keys(pts);
+ if(start&&start.m===1&&k.length===1){var p=pts[k[0]];st.x=Math.min(1,Math.max(0,start.x+p.x-start.px));st.y=Math.min(1,Math.max(0,start.y+p.y-start.py))}
+ else if(start&&start.m===2&&k.length>=2){var a=pts[k[0]],b=pts[k[1]],d=Math.hypot(a.x-b.x,(a.y-b.y)*cv.height/cv.width),an=Math.atan2((b.y-a.y)*cv.height,(b.x-a.x)*cv.width);
+  st.size=Math.min(1,Math.max(.05,start.size*d/start.d));st.rot=Math.round(Math.max(-45,Math.min(45,start.rot+(an-start.an)*180/Math.PI)));
+  st.x=start.x+(a.x+b.x)/2-start.cx;st.y=start.y+(a.y+b.y)/2-start.cy;$("sz").value=Math.round(st.size*100);$("rot").value=st.rot;$("rotv").textContent=st.rot+"°"}
+ draw()});
+function up(e){delete pts[e.pointerId];if(!Object.keys(pts).length){start=null;cv.classList.remove("drag")}else snap()}
+cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+cv.addEventListener("wheel",function(e){if(!img)return;e.preventDefault();st.size=Math.min(1,Math.max(.05,st.size*(e.deltaY<0?1.06:.94)));$("sz").value=Math.round(st.size*100);draw()},{passive:false});
+$("dl").onclick=function(){cv.toBlob(function(b){if(!b)return;var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="apercu-papsticks.jpg";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)},"image/jpeg",.9)};
+fit();document.fonts.load("100px 'Audiowide'").then(upd,upd);
+})();
+</script>
+</body>
+</html>
