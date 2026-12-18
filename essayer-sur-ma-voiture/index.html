@@ -178,9 +178,9 @@ $("font").onchange=function(){st.font=this.value;document.fonts.load("100px '"+s
 $("sz").oninput=function(){st.size=this.value/100;draw()};
 $("rot").oninput=function(){st.rot=+this.value;upd()};
 $("sk").oninput=function(){st.skew=+this.value;draw()};
-function load(src,demo){var im=new Image();im.onload=function(){img=im;fit();$("empty").hidden=true;if(demo){st.x=.71;st.y=.6;st.size=.28;st.rot=5;$("rot").value=5}draw()};im.src=src}
+function load(src,demo){var im=new Image();im.onload=function(){img=im;fit();$("empty").hidden=true;if(demo){st.x=.4;st.y=.64;st.size=.24;st.rot=6;$("rot").value=6}draw()};im.src=src}
 $("file").onchange=function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){load(r.result)};r.readAsDataURL(f);this.value=""};
-$("demo").onclick=function(){load("/demo-voiture.jpg",true);$("sz").value=28};
+$("demo").onclick=function(){load("/demo-voiture.jpg",true);$("sz").value=24};
 /* glisser, pincer */
 var pts={},start=null;
 function pos(e){var r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height}}
