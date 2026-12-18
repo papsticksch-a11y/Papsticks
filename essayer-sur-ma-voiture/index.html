@@ -118,7 +118,7 @@ input[type=file]{display:none}
 </div>
 
 <div class="how">
- <div><b>1</b>Prends ta voiture en photo, ou choisis un modèle : citadine, berline, break, SUV, coupé, utilitaire.</div>
+ <div><b>1</b>Prends la vitre de ta voiture en photo, ou essaie sur la nôtre.</div>
  <div><b>2</b>Écris ton texte, choisis la police, la couleur et l’effet.</div>
  <div><b>3</b>Place le sticker, tire les coins pour suivre la vitre, enregistre l’aperçu et commande.</div>
 </div>
@@ -132,7 +132,7 @@ var $=function(i){return document.getElementById(i)};
 var cv=$("cv"),ctx=cv.getContext("2d"),img=null,off=document.createElement("canvas"),octx=off.getContext("2d");
 var FONTS=["Audiowide","Bebas Neue","Russo One","Righteous","Racing Sans One","Bungee","Orbitron","Permanent Marker","Pacifico","Lobster","Rajdhani"];
 var COLS=[["Blanc","#f6f6f6"],["Noir","#111"],["Rouge","#d92b27"],["Rose","#ff4fa3"],["Violet","#7a3fd1"],["Bleu","#2f74c4"],["Bleu ciel","#63c6e3"],["Turquoise","#2ec2c2"],["Vert","#17b04e"],["Jaune","#f5bc0d"],["Orange","#f07a12"],["Argent","#a5a6aa"],["Or","#b99a4c"],["Chrome","chrome"],["Holographique","holo"]];
-var SCENES={"demo": {"label": "Notre voiture", "src": "/demo-voiture.jpg", "preset": {"x": 0.4, "y": 0.64, "size": 0.24, "rot": 6, "o": [[0, 0], [0, 0], [0, 0], [0, 0]]}}, "citadine": {"label": "Citadine", "preset": {"x": 0.5, "y": 0.505, "size": 0.36, "rot": 0, "o": [[0.015, 0], [-0.015, 0], [0, 0], [0, 0]]}, "src": "/voitures/citadine.svg"}, "berline": {"label": "Berline", "preset": {"x": 0.5, "y": 0.49, "size": 0.34, "rot": 0, "o": [[0.06, 0], [-0.06, 0], [0, 0], [0, 0]]}, "src": "/voitures/berline.svg"}, "break": {"label": "Break", "preset": {"x": 0.69, "y": 0.44, "size": 0.27, "rot": 0, "o": [[0, 0], [0, 0], [0, 0], [0, 0]]}, "src": "/voitures/break.svg"}, "suv": {"label": "SUV", "preset": {"x": 0.5, "y": 0.425, "size": 0.34, "rot": 0, "o": [[0.01, 0], [-0.01, 0], [0, 0], [0, 0]]}, "src": "/voitures/suv.svg"}, "coupe": {"label": "Coupé", "preset": {"x": 0.685, "y": 0.475, "size": 0.24, "rot": 0, "o": [[0, 0], [-0.08, 0], [0, 0], [0, 0]]}, "src": "/voitures/coupe.svg"}, "utilitaire": {"label": "Utilitaire", "preset": {"x": 0.6, "y": 0.42, "size": 0.5, "rot": 0, "col": "Noir", "o": [[0, 0], [0, 0], [0, 0], [0, 0]]}, "src": "/voitures/utilitaire.svg"}};
+var SCENES={"demo": {"label": "Notre voiture", "src": "/demo-voiture.jpg", "preset": {"x": 0.4, "y": 0.64, "size": 0.24, "rot": 6, "o": [[0, 0], [0, 0], [0, 0], [0, 0]]}}};
 var BASE=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]];
 var st={x:.5,y:.5,size:.35,rot:0,o:[[0,0],[0,0],[0,0],[0,0]],font:"Audiowide",col:"#f6f6f6",colName:"Blanc",aspect:4};
 FONTS.forEach(function(f){var o=document.createElement("option");o.value=f;o.textContent=f;o.style.fontFamily=f;$("font").appendChild(o)});
