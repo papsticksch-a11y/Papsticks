@@ -83,7 +83,7 @@ input[type=file]{display:none}
    <canvas id="cv" width="1200" height="800" aria-label="Aperçu du sticker sur la photo de la voiture"></canvas>
    <div class="empty" id="empty">
     <label class="btn" for="file">📷 Ma voiture en photo</label>
-    <button class="btn ghost small" type="button" id="demo">Essayer avec notre GT-R</button>
+    <button class="btn ghost small" type="button" id="demo">Essayer avec notre voiture</button>
    </div>
   </div>
   <p class="tip">Glisse le sticker avec le doigt ou la souris. À deux doigts, tu peux l’agrandir et le tourner.</p>
@@ -178,9 +178,9 @@ $("font").onchange=function(){st.font=this.value;document.fonts.load("100px '"+s
 $("sz").oninput=function(){st.size=this.value/100;draw()};
 $("rot").oninput=function(){st.rot=+this.value;upd()};
 $("sk").oninput=function(){st.skew=+this.value;draw()};
-function load(src,demo){var im=new Image();im.onload=function(){img=im;fit();$("empty").hidden=true;if(demo){st.x=.81;st.y=.71;st.size=.17;st.rot=-3;$("rot").value=-3}draw()};im.src=src}
+function load(src,demo){var im=new Image();im.onload=function(){img=im;fit();$("empty").hidden=true;if(demo){st.x=.71;st.y=.6;st.size=.28;st.rot=5;$("rot").value=5}draw()};im.src=src}
 $("file").onchange=function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){load(r.result)};r.readAsDataURL(f);this.value=""};
-$("demo").onclick=function(){load("/bg-pc.jpg",true);$("sz").value=17};
+$("demo").onclick=function(){load("/demo-voiture.jpg",true);$("sz").value=28};
 /* glisser, pincer */
 var pts={},start=null;
 function pos(e){var r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height}}
