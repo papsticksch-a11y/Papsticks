@@ -206,10 +206,13 @@ function upd(){$("lenv").textContent=$("len").value+" cm";$("rotv").textContent=
  var P=price();$("pv").textContent=chf(P.tot);$("pdet").textContent="Sticker "+chf(P.p)+(P.fx?" · effet +"+chf(P.fx):"")+" · hors livraison";
  var msg="Salut Papsticks ! J’aimerais ce sticker :\n• Texte : "+lines().join(" / ")+"\n• Logo Instagram : "+($("ig").checked?"oui":"non")+"\n• Police : "+st.font+"\n• Couleur : "+st.colName+"\n• Longueur : "+$("len").value+" cm\n(J’ai fait l’aperçu sur papsticks.com, je t’envoie l’image.)";
  $("wa").href="https://wa.me/41763743623?text="+encodeURIComponent(msg);draw()}
-function sync(){$("sz").value=Math.round(st.size*100);$("rot").value=Math.round(st.rot);$("rotv").textContent=Math.round(st.rot)+"°"}
-["t1","t2","ig","len"].forEach(function(i){$(i).addEventListener("input",upd)});
+var kcm=st.size/30;
+function fromLen(){st.size=Math.min(1.2,Math.max(.05,kcm*(+$("len").value)));$("sz").value=Math.round(st.size*100)}
+function sync(){$("sz").value=Math.round(st.size*100);$("rot").value=Math.round(st.rot);$("rotv").textContent=Math.round(st.rot)+"°";if(!CFG){var L=st.size/kcm,C=Math.round(Math.min(100,Math.max(10,L)));if(C!==Math.round(L))kcm=st.size/C;$("len").value=C;upd()}}
+["t1","t2","ig"].forEach(function(i){$(i).addEventListener("input",upd)});
+$("len").addEventListener("input",function(){if(!CFG)fromLen();upd()});
 $("font").onchange=function(){st.font=this.value;document.fonts.load("100px '"+st.font+"'").then(upd,upd)};
-$("sz").oninput=function(){st.size=this.value/100;draw()};
+$("sz").oninput=function(){st.size=this.value/100;sync()};
 $("rot").oninput=function(){st.rot=+this.value;upd()};
 $("reset").onclick=function(){st.o=[[0,0],[0,0],[0,0],[0,0]];st.rot=0;sync();draw()};
 function apply(pr){if(!pr)return;st.x=pr.x;st.y=pr.y;st.size=pr.size;st.rot=pr.rot||0;st.o=JSON.parse(JSON.stringify(pr.o||[[0,0],[0,0],[0,0],[0,0]]));sync();var cb=$("sw").querySelector('[title="'+(pr.col||"Blanc")+'"]');if(cb&&(pr.col||st.colName==="Noir"))cb.click()}
