@@ -66,6 +66,8 @@ input[type=range]{width:100%;accent-color:var(--pink)}
 .btn.small{padding:8px 14px;font-size:15px}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .price{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;margin-top:4px;font-weight:700;font-size:19px}
+.fromcfg{border:2px solid var(--turq);border-radius:12px;padding:12px;margin-bottom:14px;background:rgba(25,227,214,.06)}
+.fromcfg[hidden],.cfgmode .man{display:none}
 .price small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
 .how{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .how div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
@@ -95,25 +97,30 @@ input[type=file]{display:none}
  </div>
 
  <div class="panel">
-  <fieldset><legend>Ton texte</legend>
+  <div class="fromcfg" id="fromcfg" hidden>
+   <p class="l" style="margin:0 0 6px">Ton sticker du configurateur</p>
+   <p id="cfgsum" style="margin:0 0 10px"></p>
+   <a class="btn ghost small" id="cfgedit" href="/?nointro&amp;cat=stk">✏️ Modifier mon sticker</a>
+  </div>
+  <fieldset class="man"><legend>Ton texte</legend>
    <input type="text" id="t1" value="@papsticks" maxlength="40" aria-label="Ligne 1">
    <input type="text" id="t2" value="" maxlength="40" placeholder="2e ligne (facultatif)" aria-label="Ligne 2">
   </fieldset>
-  <fieldset><label class="chk"><input type="checkbox" id="ig" checked> Logo Instagram devant le texte</label></fieldset>
-  <fieldset><label class="l" for="font">Police</label><select id="font"></select></fieldset>
-  <fieldset><legend>Couleur</legend><div class="sw" id="sw"></div><p class="tip" id="cname"></p></fieldset>
-  <fieldset><div class="row"><label class="l" for="len">Longueur réelle</label><b id="lenv"></b></div>
+  <fieldset class="man"><label class="chk"><input type="checkbox" id="ig" checked> Logo Instagram devant le texte</label></fieldset>
+  <fieldset class="man"><label class="l" for="font">Police</label><select id="font"></select></fieldset>
+  <fieldset class="man"><legend>Couleur</legend><div class="sw" id="sw"></div><p class="tip" id="cname"></p></fieldset>
+  <fieldset class="man"><div class="row"><label class="l" for="len">Longueur réelle</label><b id="lenv"></b></div>
    <input type="range" id="len" min="10" max="100" step="1" value="30"></fieldset>
   <fieldset><div class="row"><label class="l" for="sz">Taille sur la photo</label></div>
    <input type="range" id="sz" min="5" max="100" step="1" value="40"></fieldset>
   <fieldset><div class="row"><label class="l" for="rot">Rotation</label><b id="rotv">0°</b></div>
    <input type="range" id="rot" min="-90" max="90" step="1" value="0"></fieldset>
-  <div class="price"><div>Prix indicatif<small id="pdet"></small></div><span id="pv"></span></div>
+  <div class="price man"><div>Prix indicatif<small id="pdet"></small></div><span id="pv"></span></div>
   <div class="btns">
    <a class="btn" id="order" href="/?nointro&amp;cat=stk">Commander ce sticker</a>
    <a class="btn ghost" id="wa" href="#" target="_blank" rel="noopener">Demander sur WhatsApp</a>
   </div>
-  <p class="tip">Sur la page de commande, recopie ton texte, ta police, ta couleur et ta longueur. Pour un lettrage plus grand ou un logo, demande un devis sur WhatsApp.</p>
+  <p class="tip man">Sur la page de commande, recopie ton texte, ta police, ta couleur et ta longueur. Pour un lettrage plus grand ou un logo, demande un devis sur WhatsApp.</p>
  </div>
 </div>
 
@@ -153,7 +160,9 @@ function igLogo(c,x,y,s,paint){c.save();c.translate(x,y);c.strokeStyle=paint;c.f
  c.beginPath();c.moveTo(a+r,a);c.arcTo(b,a,b,b,r);c.arcTo(b,b,a,b,r);c.arcTo(a,b,a,a,r);c.arcTo(a,a,b,a,r);c.closePath();c.stroke();
  c.beginPath();c.arc(s/2,s/2,s*.22,0,Math.PI*2);c.stroke();c.beginPath();c.arc(s*.74,s*.26,s*.055,0,Math.PI*2);c.fill();c.restore()}
 /* 1. le sticker à plat, dans un canevas à part */
-function renderFlat(){var L=lines(),logo=$("ig").checked;var f=st.font,base=100,hs=[1,.75];
+var CFG=null;
+function renderFlat(){if(CFG&&CFG.img){var k=Math.min(1400/CFG.img.width,700/CFG.img.height);off.width=Math.round(CFG.img.width*k);off.height=Math.round(CFG.img.height*k);octx.clearRect(0,0,off.width,off.height);octx.drawImage(CFG.img,0,0,off.width,off.height);st.aspect=off.width/off.height;return true}
+var L=lines(),logo=$("ig").checked;var f=st.font,base=100,hs=[1,.75];
  octx.font=base+"px '"+f+"'";var ws=L.map(function(t,i){octx.font=(base*hs[i])+"px '"+f+"'";return octx.measureText(t).width});
  var ls=logo?base*1.05:0,gap=logo&&L.length?base*.28:0,totH=L.length?base*(L.length>1?1+.75*1.05:1):ls,textW=Math.max.apply(null,ws.concat([0]));
  var W0=Math.max(ls+gap+textW,1),H0=Math.max(totH,ls,1),pad=base*.12,k=Math.min(4,1400/(W0+2*pad));
@@ -223,7 +232,18 @@ cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
 cv.addEventListener("wheel",function(e){e.preventDefault();st.size=Math.min(1.2,Math.max(.05,st.size*(e.deltaY<0?1.06:.94)));sync();draw()},{passive:false});
 $("dl").onclick=function(){draw(false);cv.toBlob(function(b){draw();if(!b)return;var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="apercu-papsticks.jpg";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)},"image/jpeg",.9)};
 addEventListener("resize",function(){draw()});
-fit();document.fonts.load("100px 'Audiowide'").then(function(){var f=$("scenes").querySelector('[data-first]')||$("scenes").children[1];f.click();upd()},function(){upd()});
+function boot(){var f=$("scenes").querySelector('[data-first]')||$("scenes").children[1];f.click();upd()}
+function back(e){e.preventDefault();try{sessionStorage.setItem("papsticks-ret","1")}catch(x){}location.href="/?nointro&cat=stk"}
+var info=null;if(/[?&]from=cfg/.test(location.search)){try{info=JSON.parse(sessionStorage.getItem("papsticks-cfg")||"null")}catch(e){}}
+fit();
+if(info&&info.svg){var im=new Image();im.onload=function(){CFG={img:im,info:info};document.body.classList.add("cfgmode");$("fromcfg").hidden=false;
+  $("cfgsum").innerHTML=[info.title,(info.t||[]).join(" / "),info.font,info.col,info.len,info.price].filter(Boolean).map(function(x){return String(x).replace(/[<>&]/g,"")}).join(" · ");
+  $("order").textContent="Revenir au configurateur pour commander";$("order").onclick=back;$("cfgedit").onclick=back;
+  var msg="Salut Papsticks ! J’aimerais ce sticker :\n• "+(info.title||"Sticker")+"\n• Texte : "+(info.t||[]).join(" / ")+"\n• Police : "+info.font+"\n• Couleur : "+info.col+"\n• Longueur : "+info.len+"\n• Prix : "+info.price+"\n(J’ai fait l’aperçu sur papsticks.com, je t’envoie l’image.)";
+  var _u=upd;upd=function(){_u();$("wa").href="https://wa.me/41763743623?text="+encodeURIComponent(msg)};boot()};
+ im.onerror=function(){document.fonts.load("100px 'Audiowide'").then(boot,boot)};
+ im.src=URL.createObjectURL(new Blob([info.svg],{type:"image/svg+xml"}))}
+else document.fonts.load("100px 'Audiowide'").then(boot,boot);
 })();
 </script>
 </body>
