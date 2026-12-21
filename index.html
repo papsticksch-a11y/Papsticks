@@ -78,9 +78,9 @@ h2{margin:0 0 6px;font-family:"Audiowide",system-ui,sans-serif;font-weight:400;f
 .wafab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;padding:12px 18px;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 4px 18px rgba(0,0,0,.5)}
 .wafab[hidden],.quick a.wa[hidden]{display:none}
 header .quick{display:none}
-.gzpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 14px}
+.gzpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px auto 14px;max-width:560px}
 .gzpick button{padding:0;border:2px solid var(--line);border-radius:14px;background:rgba(10,4,32,.72);color:var(--ink);font:inherit;cursor:pointer;overflow:hidden;display:flex;flex-direction:column}
-.gzpick img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#0d0a18}
+.gzpick img{width:100%;aspect-ratio:1/1;object-fit:contain;display:block;background:#0d0a18}
 .gzpick span{padding:7px 4px 8px;font-weight:700;font-size:.85rem;text-align:center;line-height:1.2}
 .gzpick button[aria-pressed="true"]{border-color:var(--pink);box-shadow:0 0 14px rgba(255,46,147,.55)}
 @keyframes flash{0%{box-shadow:0 0 0 3px var(--turq),0 0 34px var(--turq)}100%{box-shadow:0 0 28px rgba(139,92,246,.35)}}
