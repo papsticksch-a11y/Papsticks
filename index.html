@@ -78,11 +78,17 @@ h2{margin:0 0 6px;font-family:"Audiowide",system-ui,sans-serif;font-weight:400;f
 .wafab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;padding:12px 18px;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 4px 18px rgba(0,0,0,.5)}
 .wafab[hidden],.quick a.wa[hidden]{display:none}
 header .quick{display:none}
-.gzpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px auto 14px;max-width:560px}
-.gzpick button{padding:0;border:2px solid var(--line);border-radius:14px;background:rgba(10,4,32,.72);color:var(--ink);font:inherit;cursor:pointer;overflow:hidden;display:flex;flex-direction:column}
-.gzpick img{width:100%;aspect-ratio:1/1;object-fit:contain;display:block;background:#0d0a18}
-.gzpick span{padding:7px 4px 8px;font-weight:700;font-size:.85rem;text-align:center;line-height:1.2}
-.gzpick button[aria-pressed="true"]{border-color:var(--pink);box-shadow:0 0 14px rgba(255,46,147,.55)}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px auto;max-width:1060px}
+.pk .pkc{display:flex;flex-direction:column;text-align:left;padding:0;border:2px solid var(--line);border-radius:18px;background:rgba(18,8,52,.88);color:var(--ink);font:inherit;cursor:pointer;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.pk .pkc:hover{transform:translateY(-3px);box-shadow:0 0 18px rgba(255,46,147,.4)}
+.pk .pkc img{width:100%;aspect-ratio:1.45/1;object-fit:contain;background:#0d0a18;display:block}
+.pk .pkc b{display:block;padding:10px 12px 0;font:400 1.05rem Audiowide,system-ui,sans-serif}
+.pk .pkc p{margin:6px 12px 0;font-size:.9rem;opacity:.85;line-height:1.35}
+.pk .pkc strong{display:block;margin:8px 12px 12px;color:#ff8a5c;font-size:.95rem}
+.pk .pkc[aria-pressed="true"]{border-color:var(--pink);box-shadow:0 0 16px rgba(255,46,147,.6)}
+.pkhint{text-align:center;margin:4px 0 14px}
+#jpills{display:none!important}
+@media(max-width:680px){.pk{gap:7px}.pk .pkc{border-radius:14px}.pk .pkc b{font-size:.74rem;padding:7px 7px 0}.pk .pkc p{display:none}.pk .pkc strong{margin:4px 7px 9px;font-size:.74rem}}
 @keyframes flash{0%{box-shadow:0 0 0 3px var(--turq),0 0 34px var(--turq)}100%{box-shadow:0 0 28px rgba(139,92,246,.35)}}
 .flash{animation:flash 1.4s ease-out}
 @media (prefers-reduced-motion:reduce){.flash{animation:none}}
@@ -1278,13 +1284,16 @@ document.querySelectorAll("[data-sub-go]").forEach(function(b){b.onclick=functio
 document.querySelectorAll("[data-slide]").forEach(function(b){b.onclick=function(){var t=document.querySelector("#car-pilot .trk"),sl=t.children[Number(b.getAttribute("data-slide"))];if(sl)sl.scrollIntoView({behavior:"smooth",block:"start"});document.querySelectorAll("[data-slide]").forEach(function(o){o.setAttribute("aria-selected",o===b?"true":"false")})}});
 (function(){var t=document.querySelector("#car-pilot .trk");t.addEventListener("scroll",function(){var x=Math.round(t.scrollLeft/t.clientWidth);document.querySelectorAll("[data-slide]").forEach(function(b){b.setAttribute("aria-selected",Number(b.getAttribute("data-slide"))===x?"true":"false")})})})();
 function showPart(n){setTimeout(function(){try{pipShow()}catch(e){}},50);var cb=(n==="gtz"||n==="joao"||n==="collab");document.querySelectorAll(".part").forEach(function(e){var d=e.getAttribute("data-part");e.hidden=!(d===n||d==="real"||d==="avis"||(n==="collab"&&(d==="gtz"||d==="joao")))});document.querySelectorAll(".parts button").forEach(function(b){b.setAttribute("aria-selected",b.getAttribute("data-part")===n?"true":"false")})}
-(function(){var ids=["tees","gtzstk","gent"],lab=["T-shirt","Stickers","Entretien"],pt=$("part-gtz"),first=$("tees");if(!pt||!first)return;
-var src=[($("teeimg")||{}).src,"gtz-poster.jpg",($("gent-img")||{}).src];
-var bar=document.createElement("div");bar.className="gzpick";bar.setAttribute("role","group");bar.setAttribute("aria-label","Articles GTZ");
-ids.forEach(function(id,k){var b=document.createElement("button");b.type="button";b.setAttribute("data-gz",id);var im=document.createElement("img");im.alt="";im.src=src[k]||"";var sp=document.createElement("span");sp.textContent=lab[k];b.appendChild(im);b.appendChild(sp);b.onclick=function(){window.gzSel($(id));var e=$(id);window.scrollTo({top:Math.max(0,e.getBoundingClientRect().top+pageYOffset-70),behavior:"smooth"})};bar.appendChild(b)});
-first.parentNode.insertBefore(bar,first);
-window.gzSel=function(el){var c=el&&el.closest&&el.closest("section.card");if(!c||ids.indexOf(c.id)<0)return;ids.forEach(function(id){var e=$(id);if(e)e.hidden=id!==c.id});bar.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-gz")===c.id?"true":"false")})};
-window.gzSel(first)})();
+(function(){var P=[];function mk(cfg){var bar=document.createElement("div");bar.className="pk";bar.setAttribute("role","group");bar.setAttribute("aria-label",cfg.label);var hint=document.createElement("p");hint.className="hint pkhint";hint.textContent="Choisis un article pour voir toutes ses options.";
+cfg.items.forEach(function(it){var b=document.createElement("button");b.type="button";b.className="pkc";b.setAttribute("data-k",it.k);b.setAttribute("aria-pressed","false");var im=document.createElement("img");im.alt="";im.src=it.img()||"";var t=document.createElement("b");t.textContent=it.t;var d=document.createElement("p");d.textContent=it.d;var p=document.createElement("strong");p.textContent=it.p;b.appendChild(im);b.appendChild(t);b.appendChild(d);b.appendChild(p);b.onclick=function(){sel(it.k);var e=cfg.target(it.k);if(e)window.scrollTo({top:Math.max(0,e.getBoundingClientRect().top+pageYOffset-70),behavior:"smooth"})};bar.appendChild(b)});
+cfg.anchor.parentNode.insertBefore(bar,cfg.anchor);cfg.anchor.parentNode.insertBefore(hint,cfg.anchor);
+function sel(k){cfg.apply(k);hint.hidden=!!k;bar.querySelectorAll(".pkc").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-k")===k?"true":"false")})}
+var o={key:cfg.key,sel:sel};P.push(o);sel(null)}
+var g=$("tees");if(g){var gi=["tees","gtzstk","gent"];mk({label:"Articles GTZ",anchor:g,items:[{k:"tees",t:"T-shirts GTZ",d:"Choisis ta couleur, ta taille et ton flocage.",p:"dès 20 CHF",img:function(){return ($("teeimg")||{}).src}},{k:"gtzstk",t:"Stickers GTZ",d:"Le logo GTZ découpé dans le vinyle de ton choix.",p:"dès 5 CHF",img:function(){return "gtz-poster.jpg"}},{k:"gent",t:"Sticker Entretien véhicule",d:"Le carnet d’entretien GTZ en sticker, à remplir au marqueur.",p:"dès 2 CHF",img:function(){return ($("gent-img")||{}).src}}],
+apply:function(k){gi.forEach(function(i){var e=$(i);if(e)e.hidden=i!==k})},target:function(k){return $(k)},key:function(el){var c=el.closest&&el.closest("section.card");return c&&gi.indexOf(c.id)>=0?c.id:null}});P[P.length-1].keyOf=function(el){var c=el.closest&&el.closest("section.card");return c&&gi.indexOf(c.id)>=0?c.id:null}}
+var jp=$("pilot"),je=$("jent");if(jp&&je){var sl=jp.querySelectorAll("#car-pilot .slide");mk({label:"Articles Joao",anchor:jp,items:[{k:"tee",t:"T-shirt Drift",d:"Le motif « Drift is life », floqué dans le dos.",p:"dès 30 CHF",img:function(){var m=sl[0]&&sl[0].querySelector("img");return m&&m.src}},{k:"bob",t:"Bob Papsticks 183",d:"Bob noir avec le 183 en violet.",p:"10 CHF",img:function(){var m=sl[1]&&sl[1].querySelectorAll("img")[1];return m&&m.src}},{k:"ent",t:"Sticker Entretien · Joao 183",d:"Le carnet d’entretien aux couleurs de Joao, à remplir au marqueur.",p:"dès 2 CHF",img:function(){var m=je.querySelector("img");return m&&m.src}}],
+apply:function(k){jp.hidden=!(k==="tee"||k==="bob");je.hidden=k!=="ent";sl.forEach(function(s,i){var on=k==="tee"&&i===0||k==="bob"&&i===1;s.hidden=!on;s.style.display=on?"":"none"})},target:function(k){return k==="ent"?je:jp}});P[P.length-1].keyOf=function(el){if(!el.closest)return null;if(el.closest("#jent"))return"ent";var s=el.closest("#car-pilot .slide");if(s)return s===sl[1]?"bob":"tee";return el.closest("#pilot")?"tee":null}}
+window.gzSel=function(el){if(!el)return;P.forEach(function(o){var k=o.keyOf&&o.keyOf(el);if(k)o.sel(k)})}})();
 function go(id){if(window.__vitHide)__vitHide(id);var el=$(id);if(window.gzSel)gzSel(el);var sb=el.closest&&el.closest("[data-sub]");if(sb&&sb.hidden)showSub(sb.id);var pt=el.closest&&el.closest(".part");if(pt&&pt.hidden)showPart(pt.getAttribute("data-part"));var y=function(){return Math.max(0,el.getBoundingClientRect().top+window.pageYOffset-70)};window.scrollTo({top:y(),behavior:"auto"});setTimeout(function(){window.scrollTo({top:y(),behavior:"auto"})},120);el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}
 document.querySelectorAll(".parts button").forEach(function(b){b.onclick=function(){showPart(b.getAttribute("data-part"))}});
 document.querySelectorAll("[data-p]").forEach(function(b){b.onclick=function(){showPart(b.getAttribute("data-p"));go("parts")}});
