@@ -1900,6 +1900,7 @@ function vitCat(c){if(c==="lett"){cur="lett";inV=false;V.hidden=true;BK.hidden=t
  var C=CAT[c];if(!C)return;cur=c;inV=true;GR.style.setProperty("--c",C.c);GR.innerHTML=C.items.map(card).join("");[].forEach.call(GR.children,function(b){b.style.setProperty("--c",C.c)});
  V.hidden=false;BK.hidden=true;H.classList.add("vitrine-on");upd();var m=$("minich");if(m&&m.getBoundingClientRect().top<0)window.scrollTo({top:Math.max(0,m.getBoundingClientRect().top+pageYOffset-20),behavior:"smooth"})}
 window.vitCat=vitCat;
+window.openArt=function(k){for(var c in CAT){var a=CAT[c].items;for(var i=0;i<a.length;i++)if(a[i].open[1]===k&&a[i].open[0]==="vet"){cur=c;openIt(a[i]);return true}}return false};
 GR.addEventListener("click",function(e){var b=e.target.closest(".vcard");if(!b)return;var it=CAT[cur].items[+b.getAttribute("data-i")];openIt(it)});
 function openIt(it){var o=it.open;inV=false;V.hidden=true;H.classList.remove("vitrine-on");showAllInner();
  if(o[0]==="part"){if(window.showPart)showPart(o[1]);if(o[2]&&window.gzSel)gzSel($(o[2]));if(o[2])setTimeout(function(){var t=$(o[2]);if(t)window.scrollTo({top:Math.max(0,t.getBoundingClientRect().top+pageYOffset-20),behavior:"smooth"})},80)}
@@ -1911,6 +1912,11 @@ $("vbackbtn").addEventListener("click",function(){vitCat(cur||"stk")});
 window.__vitHide=function(id){if(!inV)return;var el=$(id);if(!el||el.closest("#part-real,#part-avis,footer,#cart"))return;inV=false;V.hidden=true;H.classList.remove("vitrine-on");BK.hidden=false;$("vbacklbl").textContent=tr(CAT[cur]?CAT[cur].back:"Retour")};
 function upd(){if(window.__mcUpd)__mcUpd()}
 vitCat("stk")})();</script>
+<script>(function(){var q=location.search,m=/[?&]article=(fdv|vpp|cal|snow|drag|soft)\b/.exec(q);if(!m)return;var k=m[1],t=(/[?&]taille=([A-Z0-9]{1,4})\b/.exec(q)||[])[1],add=/[?&]panier=1\b/.test(q);
+function go(){if(!window.openArt||!openArt(k))return;var n={fdv:"fsize",vpp:"vsize",cal:"csize"}[k];if(n&&t){var r=document.querySelector('input[name="'+n+'"][value="'+t+'"]');if(r&&!r.checked)r.click()}
+try{history.replaceState(null,"",location.pathname)}catch(e){add=false}
+if(add&&n){var b=document.getElementById("add-"+k);if(b)setTimeout(function(){b.click()},350)}}
+if(document.readyState==="complete")setTimeout(go,60);else addEventListener("load",function(){setTimeout(go,60)})})();</script>
 <script>(function(){var m=/[?&]cat=(stk|vet|acc|lett|collab)\b/.exec(location.search);if(!m)return;function go(){var b=document.querySelector('#subdrop [data-sub-go="'+m[1]+'"]');if(window.vitCat)vitCat(m[1]);else if(b)b.click()}if(document.readyState==="complete")setTimeout(go,50);else addEventListener("load",function(){setTimeout(go,50)})})();</script>
 <script>/* Bouton « Sur ma voiture » : envoie le sticker exact vers l'outil d'aperçu */
 (function(){var btn=document.getElementById("carbtn"),sv=document.getElementById("svg");if(!btn||!sv)return;
