@@ -822,5 +822,7 @@ window.ESPT={
 "DÉCOUPE VINYLE · FLOCAGE":["CORTE DE VINILO · ESTAMPADO", "CORTE DE VINIL · ESTAMPAGEM"],
 "Clique pour entrer":["Haz clic para entrar", "Clica para entrar"],
 "STICKERS":["PEGATINAS", "AUTOCOLANTES"],
-"COLLAB":["COLAB", "COLAB"]
+"COLLAB":["COLAB", "COLAB"],
+"Plus grand que 100 cm ?":["¿Más grande que 100 cm?", "Maior do que 100 cm?"],
+"Grand format sur devis, déjà réalisé jusqu’à 3 mètres : camion, grue, vitrine…":["Gran formato con presupuesto, ya realizado hasta 3 metros: camión, grúa, escaparate…", "Grande formato por orçamento, já realizado até 3 metros: camião, grua, montra…"]
 };
