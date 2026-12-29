@@ -2,8 +2,8 @@
  "note": "5,0",
  "total": 3,
  "avis": [
+  {"nom": "Geoffrey O.", "guide": false, "date": "2026-12", "etoiles": 5, "texte": "Déjà deux commandes reçues, résultats au top.\nJe recommande !!!", "photo": "", "reponse": ""},
   {"nom": "Paulo I.", "guide": true, "date": "2026-03", "etoiles": 5, "texte": "Super job avec du matériel de qualité. Livraison rapide. Merci beaucoup", "photo": "img/site/avis-rouge-et-blanc.jpg", "reponse": "Merci beaucoup pour votre retour c'était un vrai plaisir de réaliser ces stickers :)"},
-  {"nom": "Sandrine G.", "guide": true, "date": "2026-12", "etoiles": 5, "texte": "", "photo": "", "reponse": ""},
   {"nom": "Bryan R.", "guide": false, "date": "2026-12", "etoiles": 5, "texte": "", "photo": "", "reponse": "🤝"}
  ]
 }
