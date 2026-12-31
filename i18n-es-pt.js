@@ -1,5 +1,8 @@
 /* Papsticks : traductions espagnol + portugais. "français":["español","português"] */
 window.ESPT={
+"T-shirt GTZ « On roule ensemble, on kiff ensemble », flex bleu":["Camiseta GTZ «On roule ensemble, on kiff ensemble», flex azul", "T-shirt GTZ «On roule ensemble, on kiff ensemble», flex azul"],
+"T-shirt « Drift is life », Nissan #183 en flex violet et blanc":["Camiseta «Drift is life», Nissan #183 en flex violeta y blanco", "T-shirt «Drift is life», Nissan #183 em flex roxo e branco"],
+"T-shirt enfant « Je suis là uniquement pour les dragées et le gâteau », flex vert":["Camiseta infantil «Je suis là uniquement pour les dragées et le gâteau», flex verde", "T-shirt de criança «Je suis là uniquement pour les dragées et le gâteau», flex verde"],
 "T-shirt blanc":["Camiseta blanca", "T-shirt branca"],
 "T-shirt blanc, 100 % coton.":["Camiseta blanca, 100 % algodón.", "T-shirt branca, 100 % algodão."],
 "T-shirt blanc avec « Calvitie précoce, zizi féroce » floqué dans le dos, en noir et jaune.":["Camiseta blanca con «Calvitie précoce, zizi féroce» estampado en la espalda, en negro y amarillo.", "T-shirt branca com «Calvitie précoce, zizi féroce» estampado nas costas, em preto e amarelo."],
