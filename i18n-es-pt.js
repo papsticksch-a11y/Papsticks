@@ -824,5 +824,11 @@ window.ESPT={
 "STICKERS":["PEGATINAS", "AUTOCOLANTES"],
 "COLLAB":["COLAB", "COLAB"],
 "Plus grand que 100 cm ?":["¿Más grande que 100 cm?", "Maior do que 100 cm?"],
-"Grand format sur devis, déjà réalisé jusqu’à 3 mètres : camion, grue, vitrine…":["Gran formato con presupuesto, ya realizado hasta 3 metros: camión, grúa, escaparate…", "Grande formato por orçamento, já realizado até 3 metros: camião, grua, montra…"]
+"Grand format sur devis, déjà réalisé jusqu’à 3 mètres : camion, grue, vitrine…":["Gran formato con presupuesto, ya realizado hasta 3 metros: camión, grúa, escaparate…", "Grande formato por orçamento, já realizado até 3 metros: camião, grua, montra…"],
+"Pour quel réseau ?":["¿Para qué red?", "Para que rede?"],
+"Nom TikTok":["Nombre de TikTok", "Nome de TikTok"],
+"Nom Instagram ou TikTok":["Nombre de Instagram o TikTok", "Nome de Instagram ou TikTok"],
+"Afficher le logo TikTok":["Mostrar el logo de TikTok", "Mostrar o logótipo do TikTok"],
+"Sticker TikTok":["Pegatina TikTok", "Autocolante TikTok"],
+"Tu peux coller ton @ ou même le lien de ton profil TikTok : on le nettoie tout seul.":["Puedes pegar tu @ o incluso el enlace de tu perfil de TikTok: lo limpiamos automáticamente.", "Podes colar o teu @ ou até o link do teu perfil de TikTok: limpamos tudo automaticamente."]
 };
