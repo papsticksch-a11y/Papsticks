@@ -1081,12 +1081,25 @@ $("cart").scrollIntoView({behavior:"smooth",block:"nearest"})};
 $("text").oninput=draw;$("len").oninput=draw;$("showlogo").onchange=draw;
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function cartChanged(){cartStore.save();renderCart()}
+/* Softshell : texte du dos. softClean normalise, softMissing bloque le paiement tant que le nom ou la police manque. */
+var SOFT_ASK="Le flocage de ta softshell est à compléter : écris le nom et choisis la police avant de payer.",SOFT_OK="Valider le flocage",SOFT_FONT="Choisis la police";
+I18N[SOFT_ASK]=["Your softshell print is incomplete: enter the name and choose the font before paying.","Der Aufdruck deiner Softshell ist unvollständig: Gib den Namen ein und wähle die Schrift, bevor du bezahlst.","Falta completar el estampado de tu softshell: escribe el nombre y elige la fuente antes de pagar.","Falta completar a estampagem da tua softshell: escreve o nome e escolhe a fonte antes de pagar."];
+I18N[SOFT_OK]=["Confirm print","Aufdruck bestätigen","Confirmar estampado","Confirmar estampagem"];
+I18N[SOFT_FONT]=["Choose the font","Schrift wählen","Elige la fuente","Escolhe a fonte"];
+function softText(v,max){return typeof v==="string"&&v.trim().length<=max&&!/[\u0000-\u001f\u007f]/.test(v)?v.trim():null}
+function softClean(o){var a=softText(o.sname,18),b=o.sname2===undefined?"":softText(o.sname2,24);o.sname=a||"";o.sname2=b||"";if(b===null||FONTS.indexOf(o.sfont)<0)o.sfont=""}
+function softMissing(it){return it.kind==="item"&&it.k==="reac"&&(!it.o.sname||!it.o.sfont)}
+function softForm(it){var o=it.o,f=document.createElement("form");f.className="softfix";f.noValidate=true;f.style.cssText="display:grid;gap:8px;margin:10px 0";
+f.innerHTML='<p class="hint err" role="status" style="margin:0"></p><label><span></span><input type="text" name="n" maxlength="18" autocomplete="off"></label><label><span></span><input type="text" name="l" maxlength="24" autocomplete="off"></label><label><span></span><select name="p" style="display:block;width:100%;min-height:46px;margin-top:4px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:#150a30;color:#fff;font:inherit;font-size:16px"><option value=""></option></select></label><button class="xladd" type="submit" style="min-height:44px;justify-self:start"></button>';
+var sp=f.querySelectorAll("span"),n=f.elements.n,l=f.elements.l,p=f.elements.p;f.querySelector("p").textContent=T(SOFT_ASK);sp[0].textContent=T("Nom à floquer dans le dos");sp[1].textContent=T("Deuxième ligne (facultatif)");sp[2].textContent=T("Police d’écriture");p.options[0].textContent=T(SOFT_FONT);f.querySelector("button").textContent=T(SOFT_OK);
+FONTS.forEach(function(x){var q=document.createElement("option");q.value=q.textContent=x;p.appendChild(q)});n.value=o.sname||"";l.value=o.sname2||"";p.value=o.sfont||"";
+f.onsubmit=function(e){e.preventDefault();var t={sname:n.value,sname2:l.value,sfont:p.value};softClean(t);if(!t.sname){n.focus();return}if(!t.sfont){p.focus();return}o.sname=t.sname;o.sname2=t.sname2;o.sfont=t.sfont;var td=itemTD(it);it.title=td[0];it.detail=td[1];$("pay-err").textContent="";cartChanged()};return f}
 function renderCart(){
 var box=$("items");
 if(!cart.length){box.innerHTML='<p class="empty">'+T('Ton panier est vide. Compose un sticker et ajoute-le.')+'</p>';updTotals();return}
 box.innerHTML="";var sum=0;
 cart.forEach(function(it,i){sum+=it.price;
-if(it.kind==="item"){var e=document.createElement("div");e.className="item";var tt=itemTD(it);e.innerHTML='<div><b>'+esc(tt[0])+'</b>'+esc(tt[1])+'<br><button class="ghost" type="button">'+T('Retirer')+'</button></div><div><b>'+eur(it.price)+'</b></div>';e.querySelector("button").onclick=function(){cart.splice(i,1);cartChanged()};box.appendChild(e);return}
+if(it.kind==="item"){var e=document.createElement("div");e.className="item";var tt=itemTD(it);e.innerHTML='<div><b>'+esc(tt[0])+'</b>'+esc(tt[1])+'<br><button class="ghost" type="button">'+T('Retirer')+'</button></div><div><b>'+eur(it.price)+'</b></div>';e.querySelector("button").onclick=function(){cart.splice(i,1);cartChanged()};if(softMissing(it))e.firstChild.insertBefore(softForm(it),e.querySelector("button"));box.appendChild(e);return}
 if(it.kind==="tee"){var t=document.createElement("div");t.className="item";
 t.innerHTML='<div><b>'+it.qty+' × '+T('T-shirt GTZ')+' · '+T(it.size)+'</b>'+T('T-shirt')+' '+(it.pub==='Enfant'?T('enfant')+', ':'')+T(it.color).toLowerCase()+'<br>'+T('Flocage')+SEP()+esc(it.ref)+'<br><span class="gift">🎁 '+(Number(it.qty)>1?it.qty+' '+T('stickers GTZ offerts'):T('Sticker GTZ offert'))+'</span><br><button class="ghost" type="button">'+T('Retirer')+'</button></div><div><b>'+eur(it.price)+'</b></div>';
 t.querySelector("button").onclick=function(){cart.splice(i,1);cartChanged()};
@@ -1145,7 +1158,7 @@ if(it.name!==undefined&&it.len){var l=Number(it.len);add("Texte",it.name);if(it.
  return{h:it.net==="TikTok"?"sticker-tiktok":"sticker-instagram",o:{"Longueur":l<=15?"Jusqu'à 15 cm":(l<=30?"16 à 30 cm":(l<=50?"31 à 50 cm":(l<=70?"51 à 70 cm":"71 à 100 cm"))),"Effet":it.fx||"Couleur vinyle","Finition":it.fx?"Sans objet":it.finish},q:Number(it.qty)||1,a:a}}
 return null}
 function cgvCheck(){var ok=$("cgvok").checked;if(!ok){$("pay-err").textContent=T("Coche d’abord la case pour accepter les conditions générales de vente.");$("cgvok").focus()}return ok}
-function payOnline(){var err=$("pay-err"),b=$("paynow");err.textContent="";if(!cart.length){err.textContent=T("Ajoute d’abord un article au panier.");return}if(!cgvCheck())return;
+function payOnline(){var err=$("pay-err"),b=$("paynow");err.textContent="";if(!cart.length){err.textContent=T("Ajoute d’abord un article au panier.");return}if(cart.some(softMissing)){err.textContent=T(SOFT_ASK);var sfx1=document.querySelector("#items .softfix input");if(sfx1)sfx1.focus();return}if(!cgvCheck())return;
 var ls=[],bad=[];cart.forEach(function(it){var l=shopLine(it);if(l){if(Array.isArray(l))ls.push.apply(ls,l);else ls.push(l)}else bad.push(it)});
 if(bad.length){err.textContent=T("Certains articles se commandent sur devis : envoie-nous ta demande depuis leur page.");return}
 var sc=shipCalc();if(sc.fee===null||sc.fee===undefined){err.textContent=T("Livraison à confirmer pour cette commande : contacte-nous par WhatsApp ou e-mail.");return}
@@ -1422,7 +1435,7 @@ var cartStore=(function(){
   // addAx fournit les réglages de tous les configurateurs. Isoler ceux de cet article.
   var fields={
     belt:["btype","bref","btxt","bfont","bl","bh"],ptee:["pcol","psize"],
-    snow:["wcol","wsz"],drag:["dcol","dfl","dsz"],reac:["scol","sfx","ssz"],
+    snow:["wcol","wsz"],drag:["dcol","dfl","dsz"],reac:["scol","sfx","ssz","sname","sname2","sfont"],
     fdv:["fsz"],vpp:["vsz"],cal:["csz"],gent:["gm"],gent8:["gm"],mug:["mfile","mw","mh"],
     ev:["evl"],pack:["pkl"],gstk:["len","color","fx","fin"]
   };
@@ -1452,7 +1465,12 @@ var cartStore=(function(){
       check(number(o.len,5,58));
       it.price=gtzUnit(o.len,o.fx)*it.q;
     }else{
-      Object.keys(o).forEach(function(f){check(typeof o[f]==="string"&&o[f].trim())});
+      // Un flocage absent ou invalide garde la veste au panier, mais devra être ressaisi avant paiement.
+      if(k==="reac")softClean(o);
+      Object.keys(o).forEach(function(f){
+        if(k==="reac"&&["sname","sname2","sfont"].indexOf(f)>=0)return;
+        check(typeof o[f]==="string"&&o[f].trim());
+      });
       if(k==="belt"){
         check(has(FLEX,o.btype)&&FONTS.indexOf(o.bfont)>=0);
         dimension("bl",o.bl);dimension("bh",o.bh);
