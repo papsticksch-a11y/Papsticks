@@ -238,13 +238,13 @@ cv.addEventListener("wheel",function(e){e.preventDefault();st.size=Math.min(1.2,
 $("dl").onclick=function(){draw(false);cv.toBlob(function(b){draw();if(!b)return;var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="apercu-papsticks.jpg";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)},"image/jpeg",.9)};
 addEventListener("resize",function(){draw()});
 function boot(){var f=$("scenes").querySelector('[data-first]')||$("scenes").children[1];f.click();upd()}
-function back(e){e.preventDefault();try{sessionStorage.setItem("papsticks-ret","1")}catch(x){}location.href="/?nointro&cat=stk"}
+function back(e){e.preventDefault();try{sessionStorage.setItem("papsticks-ret","1")}catch(x){}location.href=info&&info.hum?"/?nointro&humour="+encodeURIComponent(info.hum.m):"/?nointro&cat=stk"}
 var info=null;if(/[?&]from=cfg/.test(location.search)){try{info=JSON.parse(sessionStorage.getItem("papsticks-cfg")||"null")}catch(e){}}
 fit();
 if(info&&info.svg){var im=new Image();im.onload=function(){CFG={img:im,info:info};document.body.classList.add("cfgmode");$("fromcfg").hidden=false;
   $("cfgsum").innerHTML=[info.title,(info.t||[]).join(" / "),info.font,info.col,info.len,info.price].filter(Boolean).map(function(x){return String(x).replace(/[<>&]/g,"")}).join(" · ");
   $("order").textContent="Revenir au configurateur pour commander";$("order").onclick=back;$("cfgedit").onclick=back;
-  var msg="Salut Papsticks ! J’aimerais ce sticker :\n• "+(info.title||"Sticker")+"\n• Texte : "+(info.t||[]).join(" / ")+"\n• Police : "+info.font+"\n• Couleur : "+info.col+"\n• Longueur : "+info.len+"\n• Prix : "+info.price+"\n(J’ai fait l’aperçu sur papsticks.com, je t’envoie l’image.)";
+  var msg="Salut Papsticks ! J’aimerais ce sticker :\n• "+(info.title||"Sticker")+((info.t||[]).length?"\n• Texte : "+info.t.join(" / "):"")+(info.font?"\n• Police : "+info.font:"")+"\n• Couleur : "+info.col+(info.hum?"\n• Dimensions : ":"\n• Longueur : ")+info.len+"\n• Prix : "+info.price+"\n(J’ai fait l’aperçu sur papsticks.com, je t’envoie l’image.)";
   var _u=upd;upd=function(){_u();$("wa").href="https://wa.me/41763743623?text="+encodeURIComponent(msg)};boot()};
  im.onerror=function(){document.fonts.load("100px 'Audiowide'").then(boot,boot)};
  im.src=URL.createObjectURL(new Blob([info.svg],{type:"image/svg+xml"}))}
