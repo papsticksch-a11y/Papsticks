@@ -215,7 +215,7 @@ $("font").onchange=function(){st.font=this.value;document.fonts.load("100px '"+s
 $("sz").oninput=function(){st.size=this.value/100;sync()};
 $("rot").oninput=function(){st.rot=+this.value;upd()};
 $("reset").onclick=function(){st.o=[[0,0],[0,0],[0,0],[0,0]];st.rot=0;sync();draw()};
-function apply(pr){if(!pr)return;st.x=pr.x;st.y=pr.y;st.size=pr.size;st.rot=pr.rot||0;st.o=JSON.parse(JSON.stringify(pr.o||[[0,0],[0,0],[0,0],[0,0]]));sync();var cb=$("sw").querySelector('[title="'+(pr.col||"Blanc")+'"]');if(cb&&(pr.col||st.colName==="Noir"))cb.click()}
+function apply(pr){if(!pr)return;st.x=pr.x;st.y=pr.y;st.size=pr.size;if(CFG&&CFG.img.height>CFG.img.width)st.size*=CFG.img.width/CFG.img.height;st.rot=pr.rot||0;st.o=JSON.parse(JSON.stringify(pr.o||[[0,0],[0,0],[0,0],[0,0]]));sync();var cb=$("sw").querySelector('[title="'+(pr.col||"Blanc")+'"]');if(cb&&(pr.col||st.colName==="Noir"))cb.click()}
 function load(src,preset){var im=new Image();im.onload=function(){img=im;fit();apply(preset);draw()};im.src=src}
 $("file").onchange=function(){var f=this.files&&this.files[0];if(!f)return;press(mine);var r=new FileReader();r.onload=function(){load(r.result,{x:.5,y:.5,size:.4,rot:0})};r.readAsDataURL(f);this.value=""};
 /* glisser, tirer un coin, pincer */
