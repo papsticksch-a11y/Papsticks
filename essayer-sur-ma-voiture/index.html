@@ -200,7 +200,7 @@ function draw(handles){if(handles===undefined)handles=sel;ctx.clearRect(0,0,cv.w
  if(!renderFlat())return;var q=corners();warp(q);
  if(handles){var r=HR();ctx.save();ctx.strokeStyle="rgba(255,255,255,.75)";ctx.setLineDash([r*.5,r*.4]);ctx.lineWidth=r*.15;ctx.beginPath();q.forEach(function(p,i){i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])});ctx.closePath();ctx.stroke();ctx.setLineDash([]);
   q.forEach(function(p){ctx.beginPath();ctx.arc(p[0],p[1],r,0,Math.PI*2);ctx.fillStyle="#ff2e93";ctx.fill();ctx.lineWidth=r*.25;ctx.strokeStyle="#fff";ctx.stroke()});ctx.restore()}}
-function price(){var L=+$("len").value,p=L<=30?5:L<=50?10:25,fx=(st.col==="chrome"||st.col==="holo")?(L<=30?1:L<=50?2.5:5):0;return{p:p,fx:fx,tot:p+fx}}
+function price(){var L=+$("len").value,p=L<=15?5:L<=30?7:L<=50?12:L<=70?25:40,fx=(st.col==="chrome"||st.col==="holo")?(L<=30?1:L<=50?2.5:5):0;return{p:p,fx:fx,tot:p+fx}}
 function chf(n){return n.toFixed(2).replace(".",",")+" CHF"}
 function upd(){$("lenv").textContent=$("len").value+" cm";$("rotv").textContent=Math.round(st.rot)+"°";$("cname").textContent=st.colName;
  var P=price();$("pv").textContent=chf(P.tot);$("pdet").textContent="Sticker "+chf(P.p)+(P.fx?" · effet +"+chf(P.fx):"")+" · hors livraison";
