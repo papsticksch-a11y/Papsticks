@@ -8,6 +8,8 @@ window.ESPT={
 "Dès 5 CHF":["Desde 5 CHF","Desde 5 CHF"],
 "Sticker Pleine lune":["Pegatina Luna llena", "Autocolante Lua cheia"],
 "Sticker Doigt d’honneur":["Pegatina Peineta", "Autocolante Dedo do meio"],
+"Sticker Pilote Papsticks":["Pegatina Piloto Papsticks", "Autocolante Piloto Papsticks"],
+"Sticker J’ai glissé, chef !":["Pegatina «J’ai glissé, chef !»", "Autocolante «J’ai glissé, chef !»"],
 "Sticker Pilote":["Pegatina Piloto","Autocolante Piloto"],
 "La largeur suit toute seule, pour garder les proportions du dessin.":["La anchura se ajusta sola para conservar las proporciones del dibujo.","A largura ajusta-se sozinha para manter as proporções do desenho."],
 "Hauteur en centimètres":["Altura en centímetros","Altura em centímetros"],
