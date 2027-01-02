@@ -8,7 +8,7 @@
    4. dans Shopify, dupliquer « Sticker Via sicura » et changer titre, handle et photo (mêmes variantes, mêmes prix).
    Grille commune : [jusqu'à x cm, prix couleur, prix chrome ou holographique]. Les suppléments sont déjà compris.
    Si elle change, changer aussi les variantes Shopify. */
-window.HUMPRIX=[[15,8,9],[30,12,14],[40,22.5,27],[50,28,34],[60,34,41],[70,40,49],[80,46,57],[90,52,65],[100,58,73]];
+window.HUMPRIX=[[15,8,9],[20,12,14],[25,15,18],[30,18,21],[40,22.5,27],[50,28,34],[60,34,41],[70,40,49],[80,46,57],[90,52,65],[100,58,73]];
 /* Largeur de découpe de la machine, en cm : la longueur maximale d'un dessin haut se réduit toute seule. */
 window.HUMHMAX=59;
 window.HUMOUR=[
