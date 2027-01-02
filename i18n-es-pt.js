@@ -5,6 +5,7 @@ window.ESPT={
 "dès 8 CHF":["desde 8 CHF", "desde 8 CHF"],
 "Nos designs découpés dans le vinyle, à la taille et à la couleur de ton choix. Choisis un sticker pour voir ses options.":["Nuestros diseños cortados en vinilo, en el tamaño y color que elijas. Elige una pegatina para ver sus opciones.", "Os nossos designs cortados em vinil, no tamanho e na cor que escolheres. Escolhe um autocolante para ver as opções."],
 "Nos designs provoc et drôles, à la taille et à la couleur de ton choix.":["Nuestros diseños provocadores y divertidos, en el tamaño y color que elijas.", "Os nossos designs provocadores e divertidos, no tamanho e na cor que escolheres."],
+"Sticker Radar":["Pegatina Radar","Autocolante Radar"],
 "Dimensions réelles":["Dimensiones reales", "Dimensões reais"],
 "La hauteur suit toute seule, pour garder les proportions du dessin.":["La altura se ajusta sola para conservar las proporciones del dibujo.", "A altura ajusta-se sozinha para manter as proporções do desenho."],
 "Sticker Via sicura":["Pegatina Via sicura", "Autocolante Via sicura"],
